@@ -261,7 +261,7 @@ function getFilteredExecs() {
     if (e.map_id !== state.activeMapId) return false;
     if (state.side !== "ALL" && e.side !== state.side) return false;
     if (q) {
-      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""}`.toLowerCase();
+      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""} ${e.one_spot || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -313,11 +313,16 @@ function renderRadar() {
         const nm = NADE_META[item.grenade] || NADE_META.smoke;
         const mx = (item.from_x + item.to_x) / 2;
         const my = (item.from_y + item.to_y) / 2 - 5;
+        const strokeColor = item.one_spot ? "#34d399" : nm.color;
         html += `
           <path d="M ${item.from_x} ${item.from_y} Q ${mx} ${my} ${item.to_x} ${item.to_y}"
-                fill="none" stroke="${nm.color}" stroke-width="0.95" stroke-dasharray="2.4 1.5"
-                class="traj-flow" marker-end="url(#nadeArrow)" opacity="0.92" />
-          <circle cx="${item.from_x}" cy="${item.from_y}" r="1.65" fill="#080c14" stroke="${nm.color}" stroke-width="0.7"/>
+                fill="none" stroke="${strokeColor}" stroke-width="${item.one_spot ? "1.1" : "0.95"}" stroke-dasharray="2.4 1.5"
+                class="traj-flow" marker-end="url(#nadeArrow)" opacity="0.94" />
+          ${item.one_spot
+            ? `<circle cx="${item.from_x}" cy="${item.from_y}" r="3.4" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="0.65"/>
+               <circle cx="${item.from_x}" cy="${item.from_y}" r="1.75" fill="#10b981" stroke="#080c14" stroke-width="0.55"/>
+               <text x="${item.from_x}" y="${item.from_y + 5.2}" text-anchor="middle" font-size="2.0" font-weight="900" fill="#6ee7b7" filter="url(#labelShadow)">1 CANTO</text>`
+            : `<circle cx="${item.from_x}" cy="${item.from_y}" r="1.65" fill="#080c14" stroke="${nm.color}" stroke-width="0.7"/>`}
         `;
       });
 
@@ -438,6 +443,7 @@ function renderList() {
           <div class="exec-head">
             <div class="exec-badges">
               <span class="tag tag-${ex.side}">${sideLbl}</span>
+              ${ex.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
               ${ex.category ? `<span class="tag tag-cat">${ex.category}</span>` : ""}
               ${ex.timing ? `<span class="tag tag-throw">⏱ ${ex.timing}</span>` : ""}
               <button type="button" class="exec-map-btn" data-show-radar="${ex.id}">🗺 ${isSel ? "No radar" : "Ver mapa"}</button>
@@ -445,6 +451,7 @@ function renderList() {
             <div class="exec-title">${ex.title}</div>
           </div>
           <div class="exec-desc">${ex.description}</div>
+          ${ex.one_spot ? `<div class="exec-onespot"><strong>📍 Smokes de 1 canto só:</strong> ${ex.one_spot}</div>` : ""}
           ${ex.igl_call ? `<div class="exec-call"><strong>🎙 Call no mic:</strong> ${ex.igl_call}</div>` : ""}
           <div class="exec-steps">
             ${steps.map((st, idx) => {
@@ -452,11 +459,12 @@ function renderList() {
               if (!l) return "";
               const nm = NADE_META[l.grenade] || NADE_META.smoke;
               return `
-                <button type="button" class="exec-step-btn" onclick="event.stopPropagation(); openPlayer('${l.id}')">
+                <button type="button" class="exec-step-btn ${l.one_spot ? "is-onespot" : ""}" onclick="event.stopPropagation(); openPlayer('${l.id}')">
                   <span class="step-num-dot">${idx + 1}</span>
                   <span class="exec-step-body">
                     <span class="exec-step-title">${nm.icon} ${l.title}</span>
                     <span class="exec-step-meta">
+                      ${l.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
                       <span class="role-pill">${st.role || `J${idx + 1}`}</span>
                       <span class="tag tag-throw">${l.throw_type}</span>
                     </span>
@@ -525,6 +533,7 @@ function renderList() {
           <div class="lineup-title">${item.title}</div>
           <div class="lineup-sub">
             <span class="tag tag-${item.side}">${sideLbl}</span>
+            ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
             <span class="tag tag-throw">${item.throw_type}</span>
             ${hasVideo ? `<span class="tag tag-video">▶ Vídeo</span>` : ""}
             <span>${item.from_callout} → ${item.to_callout}</span>
@@ -601,6 +610,7 @@ function renderPlayerModal(item) {
   document.getElementById("p-title").textContent = item.title;
   document.getElementById("p-badges").innerHTML = `
     <span class="tag tag-${item.side}">${item.side === "T" ? "TR" : "CT"}</span>
+    ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
     <span class="tag tag-throw">${nm.icon} ${nm.label}</span>
     <span class="tag tag-throw">${item.difficulty || "Fácil"}</span>
   `;
@@ -1053,7 +1063,7 @@ document.getElementById("btn-qr").onclick = () => {
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
     title: "CS2 Pixels · Lineups Mobile",
-    text: "148 pixels + 42 execuções nos 7 mapas do CS2 com vídeo curto em loop!",
+    text: "161 pixels (incluindo combos de 1 canto só) + 42 execuções nos 7 mapas do CS2 com vídeo curto em loop!",
     url: state.mobileUrl,
   }).catch(() => {});
 };

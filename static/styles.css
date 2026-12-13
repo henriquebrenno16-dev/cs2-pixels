@@ -633,6 +633,11 @@ button, input, select, textarea {
 .tag-throw { background: #ffffff14; color: #e2e8f0; }
 .tag-video { background: #22c55e22; color: #86efac; }
 .tag-cat { background: #a855f724; color: #d8b4fe; }
+.tag-onespot {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
 
 .exec-card {
   display: flex;
@@ -715,6 +720,17 @@ button, input, select, textarea {
   overflow-wrap: anywhere;
 }
 
+.exec-onespot {
+  background: rgba(16, 185, 129, 0.09);
+  border-left: 3px solid #10b981;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d1fae5;
+  overflow-wrap: anywhere;
+}
+
 .exec-steps {
   display: flex;
   flex-direction: column;
@@ -743,6 +759,10 @@ button, input, select, textarea {
 }
 .exec-step-btn:active {
   transform: scale(0.99);
+}
+.exec-step-btn.is-onespot {
+  border-color: rgba(16, 185, 129, 0.48);
+  background: rgba(16, 185, 129, 0.07);
 }
 
 .exec-step-body {

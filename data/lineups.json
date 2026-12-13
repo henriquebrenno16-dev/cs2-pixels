@@ -2659,12 +2659,12 @@
     {
       "id": "anu-t-smoke-b-exec",
       "map_id": "anubis",
-      "title": "Smokes Exec B (Mesmo Pixel · Temple + Palácio)",
+      "title": "Combo Smokes B · 1 Canto Só (Temple + Palácio)",
       "side": "T",
       "grenade": "smoke",
       "throw_type": "Jumpthrow",
       "difficulty": "Fácil",
-      "from_callout": "B Main (Mesmo Spot)",
+      "from_callout": "B Main (1 Canto Só)",
       "to_callout": "Temple + Palácio (B)",
       "from_x": 27.0,
       "from_y": 63.0,
@@ -2679,7 +2679,8 @@
       "video_start": 0,
       "video_end": 0,
       "favorite": true,
-      "custom": false
+      "custom": false,
+      "one_spot": true
     },
     {
       "id": "anu-t-smoke-ct-b",
@@ -4280,6 +4281,331 @@
       "video_end": 0,
       "favorite": true,
       "custom": false
+    },
+    {
+      "id": "mir-t-smoke-a-onespot",
+      "map_id": "mirage",
+      "title": "Combo 3 Smokes A · 1 Canto Só (Cabecinha + Jungle + CT)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Média",
+      "from_callout": "Quina Telhado / Rampa A (1 Canto Só)",
+      "to_callout": "Cabecinha + Jungle + CT (Bomb A)",
+      "from_x": 79.0,
+      "from_y": 62.5,
+      "to_x": 45.0,
+      "to_y": 67.5,
+      "aim_guide": "Encoste no único canto mostrado no vídeo e alinhe as 3 miras sem sair do lugar para fechar Cabecinha, Jungle e CT em sequência (peça 2 smokes dropadas no seu pé!).",
+      "why_use": "Perfeito para Premier ou jogar com amigos: 1 único jogador consegue fechar o Bomb A inteiro sozinho sem precisar coordenar 3 pixels diferentes.",
+      "youtube_id": "YkG8AY89PsA",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "mir-t-smoke-b-onespot",
+      "map_id": "mirage",
+      "title": "Combo Smokes B · 1 Canto Só (Janela + Porta Mercado)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Beco / Entrada Apts B (1 Canto Só)",
+      "to_callout": "Janela + Porta Mercado (B)",
+      "from_x": 54.0,
+      "from_y": 18.5,
+      "to_x": 19.5,
+      "to_y": 42.5,
+      "aim_guide": "Trave no canto do Beco fora dos Apartamentos e solte as duas smokes (Janela + Porta do Mercado) da mesma posição exata.",
+      "why_use": "Corta todo o retake do Mercado sozinho (com 1 smoke dropada pelo amigo) — os CTs ficam totalmente cegos para ajudar o âncora B.",
+      "youtube_id": "cUzrk9E8L6c",
+      "is_short": false,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "anc-t-smoke-a-onespot",
+      "map_id": "ancient",
+      "title": "Combo 3 Smokes A · 1 Canto Só (Donut + CT + Templo)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Fora da A Main (1 Canto Só)",
+      "to_callout": "Donut + CT + Templo (Bomb A)",
+      "from_x": 17.5,
+      "from_y": 52.5,
+      "to_x": 30.5,
+      "to_y": 24.5,
+      "aim_guide": "Encoste no canto fora da A Main e jogue as 3 smokes (Donut, CT e Templo) sem mexer os pés — só mudar a referência da mira no céu.",
+      "why_use": "Exec A nível Tier 1 feita por 1 jogador só com drop de smokes. Isola completamente o Bomb A sem chance de erro de sincronia.",
+      "youtube_id": "CuynIa8b8g8",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "anc-t-smoke-b-onespot",
+      "map_id": "ancient",
+      "title": "Combo 3 Smokes B · 1 Canto Só (Longo + Curto + Caverna)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Canto Fora da Rampa B (1 Canto Só)",
+      "to_callout": "Longo + Curto + Caverna (Bomb B)",
+      "from_x": 78.5,
+      "from_y": 66.5,
+      "to_x": 70.5,
+      "to_y": 35.5,
+      "aim_guide": "Trave no único canto fora da Rampa B e jogue em sequência Longo, Curto e Caverna (ou só Longo + Curto se quiser entrar pela Caverna).",
+      "why_use": "Você fecha todas as rotações do Bomb B da Ancient sem sair do cover seguro fora da Rampa.",
+      "youtube_id": "FW0YyKChp5w",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "inf-t-smoke-b-onespot",
+      "map_id": "inferno",
+      "title": "Combo Smokes B · 1 Canto Só (CT + Caixão)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Banana · Mesmo Canto (1 Canto Só)",
+      "to_callout": "Base CT + Caixão (Bomb B)",
+      "from_x": 48.5,
+      "from_y": 40.0,
+      "to_x": 51.5,
+      "to_y": 19.5,
+      "aim_guide": "Encoste no único ponto seguro na Banana mostrado no clipe e jogue CT e Caixão sem se reposicionar.",
+      "why_use": "As 2 smokes obrigatórias do Bomb B da Inferno feitas de 1 canto só: basta um amigo dropar a 2ª smoke no seu pé.",
+      "youtube_id": "XjHu1_HxIuA",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "inf-t-smoke-a-onespot",
+      "map_id": "inferno",
+      "title": "Combo Smokes A · 1 Canto Só (Arco + Moto + Biblioteca)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Média",
+      "from_callout": "Meio / 2º Meio (1 Canto Só)",
+      "to_callout": "Arco + Moto + Biblioteca (Bomb A)",
+      "from_x": 58.0,
+      "from_y": 67.0,
+      "to_x": 76.5,
+      "to_y": 48.0,
+      "aim_guide": "Do mesmo ponto protegido no Meio/2º Meio, escolha quais entradas do A fechar (Moto, Arco ou Biblioteca) só trocando a mira.",
+      "why_use": "Corta todas as linhas de AWP do Longo/Moto/Biblioteca sem expor ninguém no meio da rua.",
+      "youtube_id": "ZkdmUN7G494",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "d2-t-smoke-b-onespot",
+      "map_id": "dust2",
+      "title": "Combo Smokes B · 1 Canto Só (Porta + Janela B)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "W+Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Fora do Escuro / Tunnels (1 Canto Só)",
+      "to_callout": "Porta B + Janela B",
+      "from_x": 23.5,
+      "from_y": 43.5,
+      "to_x": 27.5,
+      "to_y": 21.5,
+      "aim_guide": "Fique travado no mesmo canto indicado no vídeo e jogue a smoke da Porta B e da Janela B em sequência.",
+      "why_use": "Isola completamente o Bomb B contra os rotadores do Meio/CT — seus amigos só precisam correr Escuro com flash.",
+      "youtube_id": "gF9ds-ZCqVA",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "d2-t-smoke-a-onespot",
+      "map_id": "dust2",
+      "title": "Combo Smokes A · 1 Canto Só (Bomb A / Cross + Varanda)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Varanda / Meio TR (1 Canto Só)",
+      "to_callout": "Bomb A / Cross CT",
+      "from_x": 62.5,
+      "from_y": 38.0,
+      "to_x": 75.5,
+      "to_y": 25.0,
+      "aim_guide": "Da mesma posição segura mostrada no vídeo, solte as smokes do Bomb A sem precisar trocar de canto.",
+      "why_use": "Facilita subir Varanda ou cruzar o Fundo A sem ficar preso em mira cruzada de AWP no bomb.",
+      "youtube_id": "OvBL9faqJUA",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "d2-t-smoke-mid-onespot",
+      "map_id": "dust2",
+      "title": "Combo FURIA 3 Smokes · 1 Canto Só (Meio / Split)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Média",
+      "from_callout": "Base TR / Meio (1 Canto Só)",
+      "to_callout": "Meio / Portão / CT",
+      "from_x": 45.5,
+      "from_y": 82.0,
+      "to_x": 49.0,
+      "to_y": 38.5,
+      "aim_guide": "Setup da FURIA: encoste em um único ponto e jogue as 3 smokes de controle de mapa em sequência para abrir o Meio ou Split B.",
+      "why_use": "Tira completamente a AWP CT do Meio e abre caminho livre para subir Varanda ou fazer Split B com 1 único lançador.",
+      "youtube_id": "tV1aYXmTYP0",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "anu-t-smoke-a-onespot",
+      "map_id": "anubis",
+      "title": "Combo Smokes A · 1 Canto Só (Céu + Câmera/Broken)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Rua / A Main (1 Canto Só)",
+      "to_callout": "Céu / Heaven + Câmera (Bomb A)",
+      "from_x": 78.5,
+      "from_y": 60.5,
+      "to_x": 68.5,
+      "to_y": 33.0,
+      "aim_guide": "Encoste no único canto da Rua/A Main: 1ª mira (Jumpthrow) fecha Céu/Heaven e 2ª mira (Botão Esq) fecha Câmera/Broken sem sair do lugar.",
+      "why_use": "Fecha as duas principais posições de rotação do Bomb A da Anubis sozinho com 1 smoke dropada.",
+      "youtube_id": "ZJqitmRlIJs",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "nuk-t-smoke-outside-onespot",
+      "map_id": "nuke",
+      "title": "Muro de Smokes Fora · 1 Canto Só (Travessia Secret)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Base TR · 1 Posição Só (Fora)",
+      "to_callout": "Muro Fora → Secret",
+      "from_x": 31.5,
+      "from_y": 55.5,
+      "to_x": 58.0,
+      "to_y": 68.0,
+      "aim_guide": "Encoste na única posição da Base TR mostrada no clipe e jogue o muro de smokes pro Fora em sequência (peça 1 smoke dropada no seu pé!).",
+      "why_use": "Você levanta o muro inteiro do Fora sozinho em 4 segundos — perfeito para descer Secret no Premier mesmo quando ninguém no time sabe as smokes.",
+      "youtube_id": "r5S_Nc6Puqs",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "cac-t-smoke-a-onespot",
+      "map_id": "cache",
+      "title": "Combo Smokes A · 1 Canto Só (Cross + Quad + Highway)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Jumpthrow",
+      "difficulty": "Fácil",
+      "from_callout": "Fora da A Main (1 Canto Só)",
+      "to_callout": "Cross / Quad + Highway (Bomb A)",
+      "from_x": 56.0,
+      "from_y": 32.5,
+      "to_x": 27.0,
+      "to_y": 35.5,
+      "aim_guide": "Fique travado no canto fora da A Main mostrado no clipe e solte as smokes do Bomb A em sequência sem sair da posição.",
+      "why_use": "Fecha o Bomb A inteiro da Cache de um canto só, deixando os entries livres para focar só em Forklift e NBK.",
+      "youtube_id": "uDkBWPyYfK0",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
+    },
+    {
+      "id": "cac-t-smoke-b-onespot",
+      "map_id": "cache",
+      "title": "Combo Smokes B · 1 Canto Só (Céu + CT Bomb B)",
+      "side": "T",
+      "grenade": "smoke",
+      "throw_type": "Botão Esq",
+      "difficulty": "Fácil",
+      "from_callout": "B Main · Parede Verde (1 Canto Só)",
+      "to_callout": "Céu (Heaven) + CT (Bomb B)",
+      "from_x": 54.0,
+      "from_y": 74.0,
+      "to_x": 26.0,
+      "to_y": 68.5,
+      "aim_guide": "Trave no canto da parede verde fora da B Main e jogue Céu (Heaven) e CT da mesma posição.",
+      "why_use": "Corta os dois andares de defesa do Bomb B da Cache sozinho com 1 smoke dropada antes do rush B Main + Checkers.",
+      "youtube_id": "EvV7SmbSpQU",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true,
+      "one_spot": true
     }
   ],
   "execs": [
@@ -4289,39 +4615,30 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:15 Padrão",
-      "title": "Exec A Completo (Clássico Tier 1)",
-      "description": "Isola os 3 ângulos de A simultaneamente, limpa debaixo do Palácio e rasga com flash nas costas dos entrys.",
-      "igl_call": "\"3 smokes na A (Cabecinha, Jungle, CT). Assim que baterem, molly debaixo do Palácio — eu dou a flash alta e entro de 2º para trocar!\"",
+      "title": "Exec A Completo · Smokes de 1 Canto Só",
+      "description": "Todas as 3 smokes do A (Cabecinha, Jungle e CT) feitas de um único canto + Molly debaixo do Palácio + Flash de entrada.",
+      "igl_call": "\"Dropem 2 smokes aqui no meu pé no Telhado! Eu faço Cabecinha, Jungle e CT do mesmo canto — assim que estourar, vocês entram Rampa + Palácio com a minha flash!\"",
       "steps": [
         {
-          "lineup_id": "mir-t-smoke-stairs",
-          "role": "J1 · Telhado"
-        },
-        {
-          "lineup_id": "mir-t-smoke-jungle",
-          "role": "J2 · Telhado"
-        },
-        {
-          "lineup_id": "mir-t-smoke-ct",
-          "role": "J3 · Quina TR"
+          "lineup_id": "mir-t-smoke-a-onespot",
+          "role": "1 Canto · 3 Smokes A"
         },
         {
           "lineup_id": "mir-t-molly-underbalc",
-          "role": "Entry · Rampa"
+          "role": "Entry · Limpa Under"
         },
         {
           "lineup_id": "mir-t-flash-a",
-          "role": "Você · 2º Contato"
+          "role": "Você · Flash Entrada A"
         }
       ],
       "post_tip": "Plante padrão/aberto Rampa e espalhe (1 Palácio, 1 Rampa, 1 Tetris) — nunca fique colado no mesmo corredor em vantagem!",
       "lineup_ids": [
-        "mir-t-smoke-stairs",
-        "mir-t-smoke-jungle",
-        "mir-t-smoke-ct",
+        "mir-t-smoke-a-onespot",
         "mir-t-molly-underbalc",
         "mir-t-flash-a"
-      ]
+      ],
+      "one_spot": "Quina Telhado / Rampa A — 1 jogador (com 2 smokes dropadas) fecha Cabecinha + Jungle + CT sem sair do lugar"
     },
     {
       "id": "exec-mir-a-fast-palace",
@@ -4404,34 +4721,30 @@
       "side": "T",
       "category": "Exec B",
       "timing": "1:20 Padrão",
-      "title": "Exec B Completo (Isolar Mercado + Banco)",
-      "description": "Fecha Janela e Porta do Mercado do beco, queima o âncora do Banco e invade em bloco pela janela/van.",
-      "igl_call": "\"Smokes Janela e Porta do Mercado do beco, molly no Banco — eu jogo a flash saindo da janela e entramos juntos sem parar na porta!\"",
+      "title": "Exec B Completo · Smokes de 1 Canto Só",
+      "description": "Fecha Janela e Porta do Mercado de um único canto no Beco + Molly Banco + Flash saída dos Apartamentos.",
+      "igl_call": "\"Me dropa 1 smoke aqui no Beco! Eu fecho Janela + Porta do Mercado do mesmo canto, e quando cair a molly no Banco vocês estouram Apts na minha flash!\"",
       "steps": [
         {
-          "lineup_id": "mir-t-smoke-market-win",
-          "role": "J1 · Beco"
-        },
-        {
-          "lineup_id": "mir-t-smoke-market-door",
-          "role": "J2 · Beco"
+          "lineup_id": "mir-t-smoke-b-onespot",
+          "role": "1 Canto · Janela+Porta"
         },
         {
           "lineup_id": "mir-t-molly-bench",
-          "role": "J3 · Apts"
+          "role": "J2 · Molly Banco"
         },
         {
           "lineup_id": "mir-ct-flash-b-antirush",
-          "role": "Você · Apts/Van"
+          "role": "Você · Flash Apts/Van"
         }
       ],
       "post_tip": "Um jogador sempre fecha o L/Short após o plant — 90% dos retakes da B vêm do Mercado + L simultâneos.",
       "lineup_ids": [
-        "mir-t-smoke-market-win",
-        "mir-t-smoke-market-door",
+        "mir-t-smoke-b-onespot",
         "mir-t-molly-bench",
         "mir-ct-flash-b-antirush"
-      ]
+      ],
+      "one_spot": "Beco / Entrada Apts B — Janela + Porta do Mercado da mesma posição (peça 1 smoke dropada)"
     },
     {
       "id": "exec-mir-ct-a-antirush",
@@ -4529,39 +4842,40 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:30 Padrão",
-      "title": "Subida Varanda + Exec A (Clássica)",
-      "description": "Smoke Xbox da Base TR, HE no CT da Varanda, Molly Goose, Smoke Entrada A e Pop-Flash subindo a escada.",
-      "igl_call": "\"Smoke Xbox da base pra subir Varanda sem tomar AWP. Na escada: HE + Molly Goose + Pop-Flash e rasgamos juntos no Bomb A!\"",
+      "title": "Subida Varanda + Exec A · Smokes de 1 Canto Só",
+      "description": "Domina Varanda com Smoke Xbox + combo de smokes do Bomb A de 1 canto só + HE/Molly Goose + Flash de entrada.",
+      "igl_call": "\"Smoke Xbox e subimos Varanda! Eu faço as smokes do A do mesmo canto — queimem Goose e entrem na minha pop-flash da escada!\"",
       "steps": [
         {
+          "lineup_id": "d2-t-smoke-a-onespot",
+          "role": "1 Canto · Smokes A"
+        },
+        {
           "lineup_id": "d2-t-smoke-xbox",
-          "role": "J1 · Base TR"
+          "role": "J2 · Smoke Xbox"
         },
         {
           "lineup_id": "d2-t-he-short-cat",
-          "role": "J2 · Varanda"
+          "role": "J3 · HE Varanda"
         },
         {
           "lineup_id": "d2-t-molly-goose",
-          "role": "J3 · Topo Varanda"
-        },
-        {
-          "lineup_id": "d2-t-smoke-short-a",
-          "role": "J4 · Entrada A"
+          "role": "J4 · Molly Goose"
         },
         {
           "lineup_id": "d2-t-flash-short-cat",
-          "role": "Você · Flash Entry"
+          "role": "Você · Flash Entry A"
         }
       ],
       "post_tip": "Plante padrão ou aberto Varanda e mantenha 1 jogador no topo da Varanda para cruzar com quem está no Bomb A.",
       "lineup_ids": [
+        "d2-t-smoke-a-onespot",
         "d2-t-smoke-xbox",
         "d2-t-he-short-cat",
         "d2-t-molly-goose",
-        "d2-t-smoke-short-a",
         "d2-t-flash-short-cat"
-      ]
+      ],
+      "one_spot": "Varanda / Meio — Smokes do Bomb A feitas de 1 canto só (mais Smoke Xbox ou FURIA 3 smokes do Meio)"
     },
     {
       "id": "exec-d2-split-b",
@@ -4569,44 +4883,35 @@
       "side": "T",
       "category": "Meio / Split",
       "timing": "1:20 Split",
-      "title": "Split B Completo (Meio + Escuro Alto)",
-      "description": "2 jogadores dominam Meio com Smoke Base CT + HE/Flash no Portão enquanto 3 rasgam do Escuro fechando Porta/Janela e queimando Carro B.",
-      "igl_call": "\"Split B: 2 no Meio smokam Base CT e dão flash no Portão; 3 no Escuro smokam Porta/Janela, queimam o Carro B e entram junto!\"",
+      "title": "Split / Exec B Completo · Porta + Janela de 1 Canto Só",
+      "description": "Fecha Porta B e Janela B de um único pixel no Escuro + Molly Carro + pressão pelo Meio (FURIA 1-spot + Flash).",
+      "igl_call": "\"Me dropa 1 smoke aqui no Escuro! Eu fecho Porta + Janela B do mesmo canto — assim que queimar o Carro e abrir o Meio, entramos rasgando no B!\"",
       "steps": [
         {
-          "lineup_id": "d2-t-smoke-ct-mid",
-          "role": "Meio 1 · Xbox"
+          "lineup_id": "d2-t-smoke-b-onespot",
+          "role": "1 Canto · Porta+Janela"
         },
         {
-          "lineup_id": "d2-t-he-mid-doors",
-          "role": "Meio 2 · HE Portão"
+          "lineup_id": "d2-t-molly-b-car",
+          "role": "J2 · Molly Carro B"
+        },
+        {
+          "lineup_id": "d2-t-smoke-mid-onespot",
+          "role": "Meio · 3 Smokes FURIA"
         },
         {
           "lineup_id": "d2-t-flash-mid-doors",
           "role": "Você · Flash Meio"
-        },
-        {
-          "lineup_id": "d2-t-smoke-b-door",
-          "role": "Escuro 1 · Porta B"
-        },
-        {
-          "lineup_id": "d2-t-smoke-b-window",
-          "role": "Escuro 2 · Janela B"
-        },
-        {
-          "lineup_id": "d2-t-molly-b-car",
-          "role": "Escuro 3 · Carro B"
         }
       ],
       "post_tip": "Depois do plant na B, nunca fiquem todos dentro do bomb — 1 joga escondido no Carro/Escuro para pegar o retake de costas.",
       "lineup_ids": [
-        "d2-t-smoke-ct-mid",
-        "d2-t-he-mid-doors",
-        "d2-t-flash-mid-doors",
-        "d2-t-smoke-b-door",
-        "d2-t-smoke-b-window",
-        "d2-t-molly-b-car"
-      ]
+        "d2-t-smoke-b-onespot",
+        "d2-t-molly-b-car",
+        "d2-t-smoke-mid-onespot",
+        "d2-t-flash-mid-doors"
+      ],
+      "one_spot": "Escuro Alto / Tunnels — Porta B + Janela B feitas do mesmo canto (com 1 smoke dropada) + FURIA Meio"
     },
     {
       "id": "exec-d2-ct-long-control",
@@ -4739,39 +5044,35 @@
       "side": "T",
       "category": "Exec B",
       "timing": "1:05 Padrão",
-      "title": "Exec B Completo (Banana → Bomb B)",
-      "description": "Tranca CT/Boost e Caixão, limpa Oranges/Dark e Nova Caixa com duas mollies e rasga com a flash de entrada.",
-      "igl_call": "\"Exec B total: Smoke CT, Smoke Caixão, Molly Oranges e Molly Nova Caixa. Eu dou a flash da Banana e entramos em bloco!\"",
+      "title": "Exec B Completo · CT + Caixão de 1 Canto Só",
+      "description": "Fecha CT e Caixão de uma posição única na Banana + Mollies Oranges/Newbox + Pop-flash de entrada B.",
+      "igl_call": "\"Dropa 1 smoke aqui na Banana! Eu faço CT + Caixão do mesmo canto — queimem Newbox/Oranges e entrem na minha flash!\"",
       "steps": [
         {
-          "lineup_id": "inf-t-smoke-ct",
-          "role": "J1 · Smoke CT"
-        },
-        {
-          "lineup_id": "inf-t-smoke-coffin",
-          "role": "J2 · Smoke Caixão"
+          "lineup_id": "inf-t-smoke-b-onespot",
+          "role": "1 Canto · CT + Caixão"
         },
         {
           "lineup_id": "inf-t-molly-b-oranges",
-          "role": "J3 · Oranges/Dark"
+          "role": "J2 · Molly Oranges"
         },
         {
           "lineup_id": "inf-t-molly-newbox",
-          "role": "J4 · Nova Caixa"
+          "role": "J3 · Molly Newbox"
         },
         {
           "lineup_id": "inf-t-flash-b-entry",
-          "role": "Você · Flash Entry"
+          "role": "Você · Flash Entry B"
         }
       ],
       "post_tip": "Na Inferno, a B tem poucos ângulos de pós-plant: guarde 1 molly ou smoke para segurar o CT na hora do defuse.",
       "lineup_ids": [
-        "inf-t-smoke-ct",
-        "inf-t-smoke-coffin",
+        "inf-t-smoke-b-onespot",
         "inf-t-molly-b-oranges",
         "inf-t-molly-newbox",
         "inf-t-flash-b-entry"
-      ]
+      ],
+      "one_spot": "Banana — CT + Caixão arremessados do mesmo canto seguro (basta 1 smoke dropada)"
     },
     {
       "id": "exec-inf-a-short-apps",
@@ -4779,39 +5080,35 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:15 Padrão",
-      "title": "Exec A Completo (Xuxa + Varanda)",
-      "description": "Fecha Arco e Moto, queima o CT do Pit e sincroniza as pop-flashes de Varanda e Xuxa ao mesmo tempo.",
-      "igl_call": "\"Exec A pela Xuxa e Varanda: Smoke Arco e Smoke Moto, Molly no Pit — assim que queimar o Pit, flashes de Varanda e Xuxa juntas!\"",
+      "title": "Exec A Completo · Smokes de 1 Canto Só",
+      "description": "Combo de smokes do Bomb A feito de 1 canto só no Meio + Molly Pit + Flashes sincronizadas de Varanda e Xuxa.",
+      "igl_call": "\"Dropa 1 smoke aqui no Meio! Eu fecho Arco e Moto do mesmo canto — Varanda queima Pit e estouramos Xuxa + Apts juntos!\"",
       "steps": [
         {
-          "lineup_id": "inf-t-smoke-arch",
-          "role": "J1 · Meio"
-        },
-        {
-          "lineup_id": "inf-t-smoke-moto",
-          "role": "J2 · Meio"
+          "lineup_id": "inf-t-smoke-a-onespot",
+          "role": "1 Canto · Smokes A"
         },
         {
           "lineup_id": "inf-t-molly-pit",
-          "role": "J3 · Molly Pit"
+          "role": "J2 · Molly Pit"
         },
         {
           "lineup_id": "inf-t-flash-balcony",
-          "role": "J4 · Varanda"
+          "role": "J3 · Flash Varanda"
         },
         {
           "lineup_id": "inf-t-flash-short",
-          "role": "Você · Xuxa"
+          "role": "Você · Flash Xuxa"
         }
       ],
       "post_tip": "Sempre garanta que o cara do Pit morreu ou saiu correndo — nunca plante de costas para um Pit vivo!",
       "lineup_ids": [
-        "inf-t-smoke-arch",
-        "inf-t-smoke-moto",
+        "inf-t-smoke-a-onespot",
         "inf-t-molly-pit",
         "inf-t-flash-balcony",
         "inf-t-flash-short"
-      ]
+      ],
+      "one_spot": "Meio / 2º Meio — Arco + Moto + Biblioteca da mesma posição segura"
     },
     {
       "id": "exec-inf-a-arch-wrap",
@@ -4944,39 +5241,35 @@
       "side": "T",
       "category": "Exec B",
       "timing": "1:15 Padrão",
-      "title": "Exec B Completo (Rampa + Porta B)",
-      "description": "Fecha Caverna e Curto/Longo B, queima o Pilar e o canto da Porta B e entra com 2 pop-flashes sincronizadas.",
-      "igl_call": "\"Exec B: Smoke Caverna + Smokes Curto/Longo, Molly no Pilar e na Porta. Eu jogo a pop-flash da Rampa e entramos de 2 em 2!\"",
+      "title": "Exec B Completo · 3 Smokes de 1 Canto Só",
+      "description": "Fecha Longo, Curto e Caverna de 1 canto só fora da Rampa + Mollies no Pilar/Porta + Flash de entrada B.",
+      "igl_call": "\"Me dropa smoke aqui fora da Rampa! Eu fecho Longo, Curto e Caverna do mesmo canto — quem tá na frente joga molly Pilar e entra na flash!\"",
       "steps": [
         {
-          "lineup_id": "anc-t-smoke-cave",
-          "role": "J1 · Rampa Fora"
-        },
-        {
-          "lineup_id": "anc-t-smoke-b-long",
-          "role": "J2 · Curto/Longo"
+          "lineup_id": "anc-t-smoke-b-onespot",
+          "role": "1 Canto · 3 Smokes B"
         },
         {
           "lineup_id": "anc-t-molly-pillar-b",
-          "role": "J3 · Molly Pilar"
+          "role": "J2 · Molly Pilar"
         },
         {
           "lineup_id": "anc-t-molly-doors-b",
-          "role": "J4 · Molly Porta"
+          "role": "J3 · Molly Porta"
         },
         {
           "lineup_id": "anc-t-flash-b-ramp",
-          "role": "Você · Flash Entry"
+          "role": "Você · Flash Entry B"
         }
       ],
       "post_tip": "Plante atrás do Pilar ou aberto Caverna e evite ficar empilhado na Rampa tomando HE de retake.",
       "lineup_ids": [
-        "anc-t-smoke-cave",
-        "anc-t-smoke-b-long",
+        "anc-t-smoke-b-onespot",
         "anc-t-molly-pillar-b",
         "anc-t-molly-doors-b",
         "anc-t-flash-b-ramp"
-      ]
+      ],
+      "one_spot": "Canto fora da Rampa B — Longo + Curto + Caverna da mesma posição (com smokes dropadas)"
     },
     {
       "id": "exec-anc-a-full",
@@ -4984,34 +5277,25 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:15 Padrão",
-      "title": "Exec A Completo (3 Smokes + Flash A Main)",
-      "description": "Tranca Donut, Base CT e Templo de fora da A Main e rasga o bomb com Pop-Flash alta pela abertura da A Main.",
-      "igl_call": "\"Exec A completo: 3 smokes (Donut, CT, Templo). Assim que fecharem, eu jogo a flash alta da A Main e invadimos juntos!\"",
+      "title": "Exec A Completo · 3 Smokes de 1 Canto Só",
+      "description": "Todas as 3 smokes do Bomb A feitas de uma única quina segura fora da A Main + Pop-flash de entrada.",
+      "igl_call": "\"Dropa 2 smokes aqui no canto da A Main! Eu faço Donut, CT e Templo do mesmo lugar — entrem na minha flash assim que as 3 fecharem!\"",
       "steps": [
         {
-          "lineup_id": "anc-t-smoke-donut",
-          "role": "J1 · A Main Fora"
-        },
-        {
-          "lineup_id": "anc-t-smoke-ct-a",
-          "role": "J2 · A Main Fora"
-        },
-        {
-          "lineup_id": "anc-t-smoke-temple",
-          "role": "J3 · A Main"
+          "lineup_id": "anc-t-smoke-a-onespot",
+          "role": "1 Canto · 3 Smokes A"
         },
         {
           "lineup_id": "anc-t-flash-a-main",
-          "role": "Você · Flash A"
+          "role": "Você · Flash Entrada A"
         }
       ],
       "post_tip": "Sempre limpe a caixa atrás do bomb e o canto esquerdo perto do Templo antes de puxar a C4.",
       "lineup_ids": [
-        "anc-t-smoke-donut",
-        "anc-t-smoke-ct-a",
-        "anc-t-smoke-temple",
+        "anc-t-smoke-a-onespot",
         "anc-t-flash-a-main"
-      ]
+      ],
+      "one_spot": "Canto fora da A Main — Donut + CT + Templo sem mexer os pés (com 2 smokes dropadas)"
     },
     {
       "id": "exec-anc-mid-split-b",
@@ -5149,39 +5433,30 @@
       "side": "T",
       "category": "Exec B",
       "timing": "1:15 Split",
-      "title": "Exec / Split B Completo (B Main + Conector)",
-      "description": "Smokes Temple + Palácio do mesmo pixel + Pop-Flash no E-Box/Conector + Molly Pós-Plant no Pilar.",
-      "igl_call": "\"Split B: 2 fazem Temple + Palácio de B Main, eu dou a pop-flash no E-Box e abrimos B Main + Conector no mesmo tempo!\"",
+      "title": "Exec / Split B · Temple + Palácio de 1 Canto Só",
+      "description": "Fecha Temple e Palácio de 1 único canto na B Main + Pop-Flash Conector/E-Box + Molly Pós-Plant no Pilar.",
+      "igl_call": "\"Dropa 1 smoke aqui no meu pé na B Main! Eu fecho Temple + Palácio do mesmo canto — quem tá na Água estoura E-Box na minha flash!\"",
       "steps": [
         {
           "lineup_id": "anu-t-smoke-b-exec",
-          "role": "J1 · B Main"
-        },
-        {
-          "lineup_id": "anu-t-smoke-temple",
-          "role": "J2 · Temple"
-        },
-        {
-          "lineup_id": "anu-t-smoke-ct-b",
-          "role": "J3 · Palácio Pro"
+          "role": "1 Canto · Temple+Palácio"
         },
         {
           "lineup_id": "anu-t-flash-con",
-          "role": "Você · E-Box"
+          "role": "Você · Flash E-Box"
         },
         {
           "lineup_id": "anu-t-molly-b-postplant",
-          "role": "Pós-Plant · B Main"
+          "role": "Pós-Plant · Molly Pilar"
         }
       ],
       "post_tip": "Em 4v2 ou 3v2 no Bomb B, abra o spacing (1 Conector, 1 Pilar, 1 B Main) — nunca fiquem colados no corredor!",
       "lineup_ids": [
         "anu-t-smoke-b-exec",
-        "anu-t-smoke-temple",
-        "anu-t-smoke-ct-b",
         "anu-t-flash-con",
         "anu-t-molly-b-postplant"
-      ]
+      ],
+      "one_spot": "B Main — Temple + Palácio (CT) do mesmo pixel exato (basta 1 smoke dropada)"
     },
     {
       "id": "exec-anu-a-exec",
@@ -5189,29 +5464,30 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:20 Padrão",
-      "title": "Exec A Completo (Céu + Câmera + Molly Platô)",
-      "description": "Pressiona Meio com flash alta da Bridge, fecha Céu/CT/Escada da A Main e limpa o Platô com molly para variar o ataque.",
-      "igl_call": "\"Vamos variar pra A! Flash alta na Bridge pra segurar Meio, Smokes Céu + CT + Escada da A Main e Molly no Platô — entramos juntos!\"",
+      "title": "Exec A Completo · Céu + Câmera de 1 Canto Só",
+      "description": "Fecha Céu e Câmera de 1 posição única na Rua/A Main + Pressão de flash na Bridge + Molly Platô no Bomb A.",
+      "igl_call": "\"Me dropa 1 smoke aqui na Rua! Eu fecho Céu + Câmera do mesmo canto — queimem o Platô e entrem A Main limpos!\"",
       "steps": [
         {
-          "lineup_id": "anu-t-flash-mid-bridge",
-          "role": "Lurk · Pressão Meio"
-        },
-        {
-          "lineup_id": "anu-t-smoke-a-exec",
-          "role": "J1/J2 · Smokes A"
+          "lineup_id": "anu-t-smoke-a-onespot",
+          "role": "1 Canto · Céu+Câmera"
         },
         {
           "lineup_id": "anu-t-molly-a-plateau",
           "role": "Você · Molly Platô"
+        },
+        {
+          "lineup_id": "anu-t-flash-mid-bridge",
+          "role": "Lurk · Pressão Meio"
         }
       ],
       "post_tip": "Variar para Bomb A impede os CTs de empilharem utilitário só na B Main e na Bridge.",
       "lineup_ids": [
-        "anu-t-flash-mid-bridge",
-        "anu-t-smoke-a-exec",
-        "anu-t-molly-a-plateau"
-      ]
+        "anu-t-smoke-a-onespot",
+        "anu-t-molly-a-plateau",
+        "anu-t-flash-mid-bridge"
+      ],
+      "one_spot": "Rua / A Main — Céu (Heaven) + Câmera/Broken do mesmo canto (Jumpthrow + Botão Esq)"
     },
     {
       "id": "exec-anu-ct-b-anchor",
@@ -5314,34 +5590,30 @@
       "side": "T",
       "category": "Meio / Split",
       "timing": "1:45 Início",
-      "title": "Muro de Smokes Fora → Secret (Split B)",
-      "description": "Levanta o muro de smokes clássico no Fora, fecha a Garagem e dá pop-flash para atravessar limpo até o Secret.",
-      "igl_call": "\"Muro de smokes Fora + Smoke Garagem! Assim que abrir o muro, eu jogo a pop-flash pra Garagem e descemos 3 pro Secret!\"",
+      "title": "Muro de Smokes Fora → Secret · 1 Canto Só",
+      "description": "Levanta o muro de smokes no Fora de 1 posição só na Base TR + Smoke Garagem + Pop-Flash para cruzar limpo até o Secret.",
+      "igl_call": "\"Dropa 1 smoke aqui no meu pé na Base TR! Eu levanto o muro inteiro do Fora de um canto só — assim que abrir, descemos 3 pro Secret na minha flash!\"",
       "steps": [
         {
-          "lineup_id": "nuk-t-smoke-outside-wall",
-          "role": "J1 · Muro Fora"
-        },
-        {
-          "lineup_id": "nuk-t-smoke-outside-classic",
-          "role": "J2 · Muro 2"
+          "lineup_id": "nuk-t-smoke-outside-onespot",
+          "role": "1 Canto · Muro Fora"
         },
         {
           "lineup_id": "nuk-t-smoke-garage",
-          "role": "J3 · Garagem"
+          "role": "J2 · Smoke Garagem"
         },
         {
           "lineup_id": "nuk-t-flash-outside",
-          "role": "Você · Flash Fora"
+          "role": "Você · Flash Garagem"
         }
       ],
       "post_tip": "Enquanto 3 descem Secret, 1 jogador fica marcando Lobby/Squeaky para impedir o CT de flanquear pelas costas.",
       "lineup_ids": [
-        "nuk-t-smoke-outside-wall",
-        "nuk-t-smoke-outside-classic",
+        "nuk-t-smoke-outside-onespot",
         "nuk-t-smoke-garage",
         "nuk-t-flash-outside"
-      ]
+      ],
+      "one_spot": "Base TR — 1 único jogador (com 1–2 smokes dropadas) levanta o muro completo Fora → Secret sem sair do lugar"
     },
     {
       "id": "exec-nuk-a-exec",
@@ -5524,17 +5796,17 @@
       "side": "T",
       "category": "Exec A",
       "timing": "1:15 Padrão",
-      "title": "Exec A Completo (A Main + Highway)",
-      "description": "Smokes Cross/Quad + Smoke Highway + Pop-Flash A Main para isolar completamente o Bomb A.",
-      "igl_call": "\"Exec A: Smokes Cross/Quad e Highway de fora da A Main — eu jogo a pop-flash saindo da A Main e limpamos Forklift juntos!\"",
+      "title": "Exec A Completo · Smokes de 1 Canto Só",
+      "description": "Fecha o Bomb A inteiro de 1 canto só fora da A Main + Smoke Highway + Flash de entrada rápida na A Main.",
+      "igl_call": "\"Dropa 1 smoke aqui fora da A Main! Eu fecho Cross e Quad do mesmo canto — vocês entram A Main na minha pop-flash focando só Forklift e NBK!\"",
       "steps": [
         {
-          "lineup_id": "cac-t-smoke-a-exec",
-          "role": "J1 · Smokes A"
+          "lineup_id": "cac-t-smoke-a-onespot",
+          "role": "1 Canto · Smokes A"
         },
         {
           "lineup_id": "cac-t-smoke-highway",
-          "role": "J2 · Highway"
+          "role": "J2 · Highway (Extra)"
         },
         {
           "lineup_id": "cac-t-flash-a-rush",
@@ -5543,10 +5815,11 @@
       ],
       "post_tip": "Sempre cheque NBK (canto direito) e Forklift juntos no trade — não deixe o âncora do Forklift dar 2K de graça.",
       "lineup_ids": [
-        "cac-t-smoke-a-exec",
+        "cac-t-smoke-a-onespot",
         "cac-t-smoke-highway",
         "cac-t-flash-a-rush"
-      ]
+      ],
+      "one_spot": "Fora da A Main — Smokes do Bomb A (Cross/Quad/Highway) arremessadas do mesmo canto"
     },
     {
       "id": "exec-cac-mid-split-a",
@@ -5584,34 +5857,30 @@
       "side": "T",
       "category": "Exec B",
       "timing": "1:15 Padrão",
-      "title": "Exec B Completo (B Main + Checkers)",
-      "description": "Smokes Heaven + Tree/CT + Checkers, Molly no Headshot do fundo e Pop-Flashes de entrada no Bomb B.",
-      "igl_call": "\"Exec B: Smokes Heaven e Tree, Molly no Headshot do fundo! 2 entram por Checkers e 3 por B Main na minha flash!\"",
+      "title": "Exec B Completo · Céu + CT de 1 Canto Só",
+      "description": "Fecha Céu e CT do Bomb B de 1 único canto fora da B Main + Molly Headshot + Flash de entrada B.",
+      "igl_call": "\"Me dropa 1 smoke aqui na parede verde! Eu fecho Céu + CT do mesmo canto — queimem Headshot e estouramos B Main + Checkers!\"",
       "steps": [
         {
-          "lineup_id": "cac-t-smoke-b-heaven-tree",
-          "role": "J1 · Heaven+Tree"
-        },
-        {
-          "lineup_id": "cac-t-smoke-b-dom",
-          "role": "J2 · Checkers+CT"
+          "lineup_id": "cac-t-smoke-b-onespot",
+          "role": "1 Canto · Céu + CT"
         },
         {
           "lineup_id": "cac-t-molly-b-headshot",
-          "role": "J3 · Molly HS"
+          "role": "J2 · Molly Headshot"
         },
         {
           "lineup_id": "cac-t-flash-top3",
-          "role": "Você · Flash Entry"
+          "role": "Você · Flash Entry B"
         }
       ],
       "post_tip": "Depois do plant na B, domine Checkers para evitar retake pelas costas — 1 cara em Checkers + 1 no site segura fácil.",
       "lineup_ids": [
-        "cac-t-smoke-b-heaven-tree",
-        "cac-t-smoke-b-dom",
+        "cac-t-smoke-b-onespot",
         "cac-t-molly-b-headshot",
         "cac-t-flash-top3"
-      ]
+      ],
+      "one_spot": "Parede Verde B Main — Céu (Heaven) + CT arremessados do mesmo canto (com 1 smoke dropada)"
     },
     {
       "id": "exec-cac-ct-a-fallen",

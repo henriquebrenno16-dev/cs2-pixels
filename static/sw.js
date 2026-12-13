@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs2-pixels-v2";
+const CACHE_NAME = "cs2-pixels-v3";
 const PRECACHE = [
   "./",
   "./index.html",
