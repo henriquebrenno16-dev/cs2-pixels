@@ -4606,6 +4606,30 @@
       "setpos": "",
       "favorite": true,
       "one_spot": true
+    },
+    {
+      "id": "mir-ct-smoke-palace",
+      "map_id": "mirage",
+      "title": "Smoke Palácio (da Base CT / Ticket)",
+      "side": "CT",
+      "grenade": "smoke",
+      "throw_type": "Botão Esq",
+      "difficulty": "Fácil",
+      "from_callout": "Base CT / Ticket (Coberto)",
+      "to_callout": "Boca do Palácio (Bomb A)",
+      "from_x": 37.5,
+      "from_y": 76.5,
+      "to_x": 69.0,
+      "to_y": 75.0,
+      "aim_guide": "Do cover do Ticket / Base CT, alinhe na referência do clipe e arremesse para travar a saída do Palácio sem se expor para a Rampa.",
+      "why_use": "Essencial de CT na Mirage para atrasar o lurker do Palácio, neutralizar a AWP inimiga no alto ou resmokar durante o retake do Bomb A.",
+      "youtube_id": "1FECnwLEO30",
+      "is_short": true,
+      "video_start": 0,
+      "video_end": 0,
+      "video_url": "",
+      "setpos": "",
+      "favorite": true
     }
   ],
   "execs": [
@@ -4752,26 +4776,31 @@
       "side": "CT",
       "category": "Anti-Rush",
       "timing": "1:50 Início",
-      "title": "Combo CT Anti-Rush Rampa A (NAVI Style)",
-      "description": "Smoke rápida da Base CT + HE da Jungle + HE NAVI no Tetris para destruir qualquer rush na Rampa sem trocar tiro seco.",
-      "igl_call": "\"Eu smoko Rampa da base. Se ouvirem passo no rush, já cai HE da Jungle e HE no Tetris — ninguém dá cara seca!\"",
+      "title": "Defesa CT Bomb A (Rampa + Palácio + HEs NAVI)",
+      "description": "Fecha Rampa A e Palácio com smokes seguras do CT/Ticket + combo duplo de HEs na boca da Rampa/Tetris.",
+      "igl_call": "\"Smoke Rampa + Smoke Palácio do Ticket! Se ouvir passo na Rampa, joga a HE da Jungle + HE do Conector juntos!\"",
       "steps": [
         {
           "lineup_id": "mir-ct-smoke-ramp",
-          "role": "Base CT · Smoke"
+          "role": "Base CT · Smoke Rampa"
+        },
+        {
+          "lineup_id": "mir-ct-smoke-palace",
+          "role": "Ticket · Smoke Palácio"
         },
         {
           "lineup_id": "mir-ct-he-ramp",
-          "role": "Jungle · HE"
+          "role": "Jungle · HE Rampa"
         },
         {
           "lineup_id": "mir-ct-he-navi-damage",
-          "role": "Conector · HE 2"
+          "role": "Conector · HE Tetris"
         }
       ],
       "post_tip": "Depois de queimar utilitário, jogue anti-flash na Cabecinha/Ticket — pegou 1 kill, mude de posição na hora.",
       "lineup_ids": [
         "mir-ct-smoke-ramp",
+        "mir-ct-smoke-palace",
         "mir-ct-he-ramp",
         "mir-ct-he-navi-damage"
       ]

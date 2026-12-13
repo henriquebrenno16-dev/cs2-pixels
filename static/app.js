@@ -1063,7 +1063,7 @@ document.getElementById("btn-qr").onclick = () => {
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
     title: "CS2 Pixels · Lineups Mobile",
-    text: "161 pixels (incluindo combos de 1 canto só) + 42 execuções nos 7 mapas do CS2 com vídeo curto em loop!",
+    text: "162 pixels (incluindo combos de 1 canto só) + 42 execuções nos 7 mapas do CS2 com vídeo curto em loop!",
     url: state.mobileUrl,
   }).catch(() => {});
 };

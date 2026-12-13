@@ -5,7 +5,7 @@ App mobile-first (PWA) de pixels de granadas e execuções táticas de **Counter
 ## ✨ O que tem no app
 
 - **7 mapas da Pool Ativa 2026:** **Anubis, Ancient, Mirage, Inferno, Dust2, Nuke (Upper + Lower) e Cache**
-- **161 pixels verificados** (Smokes, Flashes, Mollies e HEs — TR e CT, incluindo **14 combos de smokes de 1 canto só**) com vídeos do YouTube em loop automático
+- **162 pixels verificados** (Smokes, Flashes, Mollies e HEs — TR e CT, incluindo **14 combos de smokes de 1 canto só**) com vídeos do YouTube em loop automático
 - **42 Playbook Execs** (6 execuções TR/CT por mapa) com prévia numerada das trajetórias no radar + call pronta de IGL
 - **8 radares oficiais 1024×1024** extraídos direto do CS2
 - **Modo offline / PWA:** pode instalar na tela inicial do celular (iOS/Android)
