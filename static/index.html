@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CS2 Pixels · Lineups Mobile</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./static/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2">
+            <circle cx="12" cy="12" r="7"/>
+            <circle cx="12" cy="12" r="2" fill="#38bdf8" stroke="none"/>
+            <line x1="12" y1="2" x2="12" y2="6"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="6" y2="12"/>
+            <line x1="18" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CS2 PIXELS</h1>
+          <div class="sub">Pool 2026 · Modo Celular</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" id="btn-qr" title="Enviar link / abrir no celular">📱 Enviar</button>
+        <button class="btn" id="btn-cfg" title="Baixar CFG de treino CS2">⚙ CFG</button>
+        <button class="btn btn-primary" id="btn-new-pixel">+ Pixel</button>
+      </div>
+    </header>
+
+    <!-- 7 ACTIVE DUTY MAPS STRIP -->
+    <nav class="map-strip" id="map-strip" aria-label="Mapas do CS2"></nav>
+
+    <!-- FREEZE-TIME FAST FILTERS -->
+    <section class="filter-panel">
+      <div class="seg-group" id="side-filter">
+        <button class="seg-btn active" data-side="ALL">Todos</button>
+        <button class="seg-btn" data-side="T">TR</button>
+        <button class="seg-btn" data-side="CT">CT</button>
+      </div>
+
+      <div class="nade-strip" id="nade-filter">
+        <button class="nade-chip active" data-nade="all">Todas</button>
+        <button class="nade-chip" data-nade="smoke">💨 Smoke</button>
+        <button class="nade-chip" data-nade="flash">⚡ Flash</button>
+        <button class="nade-chip" data-nade="molly">🔥 Molly</button>
+        <button class="nade-chip" data-nade="he">💣 HE</button>
+      </div>
+
+      <button class="nade-chip" id="btn-fav-only">★ Favoritos</button>
+      <input class="search-box" id="search-input" type="search" placeholder="Buscar callout (ex: janela, e-box, b)..." />
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- 2D TACTICAL MAP -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="map-title">Anubis</h2>
+            <div class="card-sub" id="map-subtitle">Toque no destino da granada no mapa para abrir o vídeo</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button class="seg-btn" id="btn-floor-toggle" style="display:none;border:1px solid var(--border)">⬇ Subsolo B</button>
+            <button class="seg-btn active" id="btn-callouts-toggle" style="border:1px solid var(--border)">Callouts</button>
+            <span class="tag tag-throw" id="map-count-tag">0 pixels</span>
+          </div>
+        </div>
+
+        <div class="map-canvas-wrap">
+          <svg id="radar-svg" class="map-svg" viewBox="0 0 100 100"></svg>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--smoke)"></span>Smoke</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--flash)"></span>Flash</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--molly)"></span>Molly</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--he)"></span>HE</span>
+          <span class="legend-item" style="margin-left:auto">Toque no pin → abre vídeo em loop</span>
+        </div>
+      </section>
+
+      <!-- FAST FREEZE-TIME LINEUPS LIST -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Pixels do Mapa</h2>
+            <div class="card-sub" id="list-subtitle">Acesso rápido com 1 toque</div>
+          </div>
+          <div class="list-tabs">
+            <button class="seg-btn active" id="tab-pixels">Pixels</button>
+            <button class="seg-btn" id="tab-execs">Execs</button>
+          </div>
+        </div>
+
+        <div id="lineup-list" class="lineup-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== LOOPING VIDEO PLAYER MODAL ==================== -->
+  <div class="modal-backdrop" id="player-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="card-head" style="margin-bottom:0">
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap" id="p-badges"></div>
+          <h2 class="card-title" id="p-title" style="margin-top:4px;font-size:16px">Título do Pixel</h2>
+        </div>
+        <button class="btn btn-ghost" id="btn-close-player">✕</button>
+      </div>
+
+      <!-- VIDEO / STORYBOARD STAGE -->
+      <div class="video-stage" id="video-stage"></div>
+
+      <!-- POSITION & AIM DETAILS -->
+      <div class="info-grid">
+        <div class="info-tile">
+          <div class="lbl">1. Onde ficar (Origem)</div>
+          <div class="val" id="p-from">—</div>
+        </div>
+        <div class="info-tile">
+          <div class="lbl">2. Onde cai (Destino)</div>
+          <div class="val" id="p-to">—</div>
+        </div>
+      </div>
+
+      <div class="aim-box">
+        <div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:3px">3. Onde mirar e arremessar</div>
+        <div id="p-aim">—</div>
+        <div id="p-why" style="margin-top:6px;color:var(--muted);font-size:11px"></div>
+      </div>
+
+      <!-- ATTACH / CHANGE VIDEO PANEL -->
+      <details id="media-attach-panel" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--ct)">🎬 Anexar ou trocar vídeo (YouTube Shorts / .mp4)</summary>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+          <label class="btn" id="p-upload-wrap" style="justify-content:center;cursor:pointer">
+            📁 Subir clipe do PC / Celular (.mp4, .webm, .mov)
+            <input type="file" id="p-file-upload" accept="video/*,image/gif" style="display:none" />
+          </label>
+          <div id="p-upload-sep" style="text-align:center;font-size:11px;color:var(--muted)">— ou cole link do YouTube / Shorts —</div>
+          <div class="form-grid">
+            <div class="field full">
+              <input type="url" id="p-yt-url" placeholder="https://youtube.com/shorts/... ou watch?v=..." />
+            </div>
+            <div class="field">
+              <label>Início (seg)</label>
+              <input type="number" id="p-yt-start" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label>Fim (seg, 0=todo)</label>
+              <input type="number" id="p-yt-end" min="0" value="0" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-save-yt">Salvar link YouTube</button>
+        </div>
+      </details>
+
+      <!-- QUICK ACTIONS FOOTER -->
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btn-p-fav">★ Favorito</button>
+          <button class="btn" id="btn-p-setpos">📋 setpos</button>
+          <button class="btn btn-danger" id="btn-p-delete" style="display:none">🗑</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn" id="btn-p-prev">◀ Ant</button>
+          <button class="btn btn-primary" id="btn-p-next">Próx ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NEW PIXEL CREATOR MODAL ==================== -->
+  <div class="modal-backdrop" id="create-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="card-head" style="margin-bottom:0">
+        <div>
+          <h2 class="card-title">Novo Pixel · <span id="c-map-name">Anubis</span></h2>
+          <div class="card-sub" id="c-pick-hint">1º clique no mapa: onde você fica · 2º clique: onde a bomba cai</div>
+        </div>
+        <button class="btn btn-ghost" id="btn-close-create">✕</button>
+      </div>
+
+      <div class="mini-map-picker">
+        <svg id="picker-svg" class="map-svg" viewBox="0 0 100 100"></svg>
+      </div>
+
+      <form id="create-form" class="form-grid">
+        <div class="field full">
+          <label>Nome do Pixel</label>
+          <input type="text" id="c-title" required placeholder="Ex: Smoke Janela do T-Spawn" />
+        </div>
+        <div class="field">
+          <label>Lado</label>
+          <select id="c-side">
+            <option value="T">TR (Ataque)</option>
+            <option value="CT">CT (Defesa)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Granada</label>
+          <select id="c-grenade">
+            <option value="smoke">💨 Smoke</option>
+            <option value="flash">⚡ Flash</option>
+            <option value="molly">🔥 Molotov / Incendiária</option>
+            <option value="he">💣 HE</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tipo de Arremesso</label>
+          <select id="c-throw">
+            <option value="Jumpthrow">Jumpthrow</option>
+            <option value="Botão Esq">Botão Esquerdo (Parado)</option>
+            <option value="W+Jumpthrow">W + Jumpthrow</option>
+            <option value="Run+Throw">Andando + Botão Esq</option>
+            <option value="Botão Dir">Botão Direito (Curta)</option>
+            <option value="Esq+Dir">Botão Esq + Dir (Média)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Dificuldade</label>
+          <select id="c-diff">
+            <option value="Fácil">Fácil</option>
+            <option value="Média">Média</option>
+            <option value="Avançada">Avançada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Onde encostar (Origem)</label>
+          <input type="text" id="c-from" required placeholder="Ex: Base TR (canto da parede)" />
+        </div>
+        <div class="field">
+          <label>Onde cai (Destino)</label>
+          <input type="text" id="c-to" required placeholder="Ex: Janela Meio" />
+        </div>
+        <div class="field full">
+          <label>Referência de Mira (passo a passo curto)</label>
+          <textarea id="c-aim" rows="2" required placeholder="Ex: Mire na ponta direita do tijolo acima da janela e dê Jumpthrow."></textarea>
+        </div>
+        <div class="field full">
+          <label>Link do YouTube / Shorts (opcional — ou suba MP4 depois)</label>
+          <input type="url" id="c-yt" placeholder="https://youtube.com/shorts/..." />
+        </div>
+        <div class="field full" id="c-video-file-wrap">
+          <label>Vídeo curto local (.mp4 / .webm — opcional, modo PC)</label>
+          <input type="file" id="c-video-file" accept="video/*,image/gif" />
+        </div>
+        <div class="field full">
+          <label>Comando setpos do CS2 (opcional, para treinar local)</label>
+          <input type="text" id="c-setpos" placeholder="setpos ...; setang ..." />
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:8px;margin-top:4px">
+          <button type="button" class="btn" id="btn-cancel-create">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Pixel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SHARE / MOBILE CONNECT MODAL ==================== -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:410px">
+      <div class="card-head" style="margin-bottom:0">
+        <h2 class="card-title" id="qr-modal-title">Enviar pro Time / Celular</h2>
+        <button class="btn btn-ghost" id="btn-close-qr">✕</button>
+      </div>
+      <div class="qr-wrap">
+        <div class="qr-frame" id="qr-frame-box">
+          <img id="qr-img" src="" alt="QR Code para abrir no celular" />
+        </div>
+        <div class="url-chip" id="mobile-url-text">Carregando endereço...</div>
+        <p id="qr-hint-text" style="margin:0;font-size:12px;color:var(--muted)">
+          Mande esse link no Discord/WhatsApp pros seus amigos! Os <strong>★ Favoritos</strong> e <strong>+ Novos Pixels</strong> ficam salvos individualmente no celular de cada um.
+        </p>
+        <div style="display:flex;gap:8px;width:100%">
+          <button class="btn btn-primary" id="btn-copy-url" style="flex:1">📋 Copiar link</button>
+          <button class="btn" id="btn-native-share" style="flex:1;display:none">📤 Compartilhar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script src="./static/app.js"></script>
+</body>
+</html>

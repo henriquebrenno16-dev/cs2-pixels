@@ -1,0 +1,15 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local uploads & generated deploy bundles (built automatically in CI)
+uploads/
+dist/
+cs2-pixels-deploy.zip
+
+# OS / IDE / Deploy tools
+.DS_Store
+Thumbs.db
+.vercel/

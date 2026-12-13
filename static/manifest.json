@@ -1,0 +1,18 @@
+{
+  "name": "CS2 Pixels · Lineups Mobile",
+  "short_name": "CS2 Pixels",
+  "description": "Guia mobile rápido de granadas do CS2 (148 pixels + 42 execuções nos 7 mapas da pool ativa) com vídeo em loop.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[project]
+name = "cs2-pixels-app"
+version = "0.1.0"
+description = "Mobile-first CS2 grenade lineups (pixels) PWA with short looping video player"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "segno>=1.6.1",
+]
