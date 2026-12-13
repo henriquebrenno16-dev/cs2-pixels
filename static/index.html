@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080c14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -28,14 +28,14 @@
         </div>
         <div>
           <h1>CS2 PIXELS</h1>
-          <div class="sub">Pool 2026 · Modo Celular</div>
+          <div class="sub">Pool 2026 · Celular</div>
         </div>
       </div>
 
       <div class="top-actions">
-        <button class="btn" id="btn-qr" title="Enviar link / abrir no celular">📱 Enviar</button>
-        <button class="btn" id="btn-cfg" title="Baixar CFG de treino CS2">⚙ CFG</button>
-        <button class="btn btn-primary" id="btn-new-pixel">+ Pixel</button>
+        <button class="btn btn-compact" id="btn-qr" title="Enviar link / abrir no celular"><span>📱</span><span class="btn-lbl"> Enviar</span></button>
+        <button class="btn btn-compact" id="btn-cfg" title="Baixar CFG de treino CS2"><span>⚙</span><span class="btn-lbl"> CFG</span></button>
+        <button class="btn btn-primary btn-compact" id="btn-new-pixel">+ Pixel</button>
       </div>
     </header>
 
@@ -43,11 +43,15 @@
     <nav class="map-strip" id="map-strip" aria-label="Mapas do CS2"></nav>
 
     <!-- FREEZE-TIME FAST FILTERS -->
-    <section class="filter-panel">
-      <div class="seg-group" id="side-filter">
-        <button class="seg-btn active" data-side="ALL">Todos</button>
-        <button class="seg-btn" data-side="T">TR</button>
-        <button class="seg-btn" data-side="CT">CT</button>
+    <section class="filter-panel" id="filter-panel">
+      <div class="filter-row-top">
+        <div class="seg-group" id="side-filter">
+          <button class="seg-btn active" data-side="ALL">Todos</button>
+          <button class="seg-btn" data-side="T">TR</button>
+          <button class="seg-btn" data-side="CT">CT</button>
+        </div>
+
+        <button class="nade-chip fav-chip" id="btn-fav-only">★ Favoritos</button>
       </div>
 
       <div class="nade-strip" id="nade-filter">
@@ -58,49 +62,52 @@
         <button class="nade-chip" data-nade="he">💣 HE</button>
       </div>
 
-      <button class="nade-chip" id="btn-fav-only">★ Favoritos</button>
       <input class="search-box" id="search-input" type="search" placeholder="Buscar callout (ex: janela, e-box, b)..." />
     </section>
 
     <!-- MAIN WORKSPACE -->
     <main class="workspace">
       <!-- 2D TACTICAL MAP -->
-      <section class="card">
-        <div class="card-head">
-          <div>
+      <section class="card" id="radar-card">
+        <div class="card-head card-head-radar">
+          <div class="card-head-title">
             <h2 class="card-title" id="map-title">Anubis</h2>
             <div class="card-sub" id="map-subtitle">Toque no destino da granada no mapa para abrir o vídeo</div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <button class="seg-btn" id="btn-floor-toggle" style="display:none;border:1px solid var(--border)">⬇ Subsolo B</button>
-            <button class="seg-btn active" id="btn-callouts-toggle" style="border:1px solid var(--border)">Callouts</button>
+          <div class="radar-controls">
+            <button class="seg-btn radar-ctrl-btn" id="btn-floor-toggle" style="display:none">⬇ Subsolo B</button>
+            <button class="seg-btn active radar-ctrl-btn" id="btn-callouts-toggle">Callouts</button>
             <span class="tag tag-throw" id="map-count-tag">0 pixels</span>
           </div>
         </div>
+
+        <div class="active-exec-banner" id="active-exec-banner" style="display:none"></div>
 
         <div class="map-canvas-wrap">
           <svg id="radar-svg" class="map-svg" viewBox="0 0 100 100"></svg>
         </div>
 
         <div class="map-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:var(--smoke)"></span>Smoke</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--flash)"></span>Flash</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--molly)"></span>Molly</span>
-          <span class="legend-item"><span class="legend-dot" style="background:var(--he)"></span>HE</span>
-          <span class="legend-item" style="margin-left:auto">Toque no pin → abre vídeo em loop</span>
+          <div class="legend-nades">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--smoke)"></span>Smoke</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--flash)"></span>Flash</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--molly)"></span>Molly</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--he)"></span>HE</span>
+          </div>
+          <span class="legend-item legend-tip" id="legend-tip">Toque no pin → abre vídeo em loop</span>
         </div>
       </section>
 
       <!-- FAST FREEZE-TIME LINEUPS LIST -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Pixels do Mapa</h2>
+      <section class="card" id="list-card">
+        <div class="card-head card-head-list">
+          <div class="card-head-title">
+            <h2 class="card-title" id="list-card-title">Pixels do Mapa</h2>
             <div class="card-sub" id="list-subtitle">Acesso rápido com 1 toque</div>
           </div>
-          <div class="list-tabs">
-            <button class="seg-btn active" id="tab-pixels">Pixels</button>
-            <button class="seg-btn" id="tab-execs">Execs</button>
+          <div class="seg-group list-tabs" role="tablist">
+            <button class="seg-btn active" id="tab-pixels" role="tab">Pixels</button>
+            <button class="seg-btn" id="tab-execs" role="tab">Execs</button>
           </div>
         </div>
 
@@ -168,13 +175,13 @@
       </details>
 
       <!-- QUICK ACTIONS FOOTER -->
-      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center">
-        <div style="display:flex;gap:6px">
+      <div class="player-footer">
+        <div class="player-footer-group">
           <button class="btn" id="btn-p-fav">★ Favorito</button>
           <button class="btn" id="btn-p-setpos">📋 setpos</button>
           <button class="btn btn-danger" id="btn-p-delete" style="display:none">🗑</button>
         </div>
-        <div style="display:flex;gap:6px">
+        <div class="player-footer-group player-nav-group">
           <button class="btn" id="btn-p-prev">◀ Ant</button>
           <button class="btn btn-primary" id="btn-p-next">Próx ▶</button>
         </div>

@@ -280,6 +280,8 @@ function renderRadar() {
   floorBtn.classList.toggle("active", state.nukeLower);
 
   const svg = document.getElementById("radar-svg");
+  const execBanner = document.getElementById("active-exec-banner");
+  const legendTip = document.getElementById("legend-tip");
   let html = renderBaseMapSvg(mapObj);
 
   // EXEC PLAYBOOK MODE: draw ALL trajectories of the selected Exec numbered 1..N!
@@ -288,8 +290,16 @@ function renderRadar() {
     let activeExec = mapExecs.find(e => e.id === state.selectedExecId) || mapExecs[0];
     if (activeExec) state.selectedExecId = activeExec.id;
     document.getElementById("map-count-tag").textContent = `${mapExecs.length} execs`;
+    if (legendTip) legendTip.textContent = "Toque nos números 1–N → abre vídeo";
 
     if (activeExec) {
+      if (execBanner) {
+        execBanner.style.display = "flex";
+        execBanner.innerHTML = `
+          <span>⚡ <strong>${activeExec.title}</strong></span>
+          <span class="tag tag-${activeExec.side}">${activeExec.side === "T" ? "TR" : "CT"}</span>
+        `;
+      }
       const execSteps = (activeExec.steps && activeExec.steps.length)
         ? activeExec.steps
         : (activeExec.lineup_ids || []).map((lid, idx) => ({ lineup_id: lid, role: `J${idx + 1}` }));
@@ -311,18 +321,21 @@ function renderRadar() {
         `;
       });
 
-      // Draw numbered clickable destination pins on top
+      // Draw numbered clickable destination pins on top (with generous mobile tap hit-target)
       resolved.forEach(({ stepNum, item }) => {
         const nm = NADE_META[item.grenade] || NADE_META.smoke;
         html += `
           <g class="radar-pin" data-id="${item.id}" style="cursor:pointer">
-            <circle cx="${item.to_x}" cy="${item.to_y}" r="3.6" fill="#0b1120" stroke="${nm.color}" stroke-width="0.95"/>
+            <circle cx="${item.to_x}" cy="${item.to_y}" r="5.6" fill="transparent"/>
+            <circle cx="${item.to_x}" cy="${item.to_y}" r="3.7" fill="#0b1120" stroke="${nm.color}" stroke-width="0.95"/>
             <text x="${item.to_x}" y="${item.to_y + 0.2}" text-anchor="middle" dominant-baseline="middle" font-size="2.7">${nm.icon}</text>
-            <circle cx="${item.to_x + 2.8}" cy="${item.to_y - 2.8}" r="1.8" fill="#f59e0b" stroke="#080c14" stroke-width="0.4"/>
+            <circle cx="${item.to_x + 2.8}" cy="${item.to_y - 2.8}" r="1.85" fill="#f59e0b" stroke="#080c14" stroke-width="0.4"/>
             <text x="${item.to_x + 2.8}" y="${item.to_y - 2.65}" text-anchor="middle" dominant-baseline="middle" font-size="2.0" font-weight="900" fill="#080c14">${stepNum}</text>
           </g>
         `;
       });
+    } else if (execBanner) {
+      execBanner.style.display = "none";
     }
 
     svg.innerHTML = html;
@@ -331,6 +344,9 @@ function renderRadar() {
     });
     return;
   }
+
+  if (execBanner) execBanner.style.display = "none";
+  if (legendTip) legendTip.textContent = "Toque no pin → abre vídeo em loop";
 
   const items = getFilteredLineups();
   document.getElementById("map-count-tag").textContent = `${items.length} ${items.length === 1 ? "pixel" : "pixels"}`;
@@ -350,14 +366,15 @@ function renderRadar() {
     `;
   }
 
-  // Landing pins
+  // Landing pins (with invisible generous mobile tap hit-target)
   items.forEach(item => {
     const nm = NADE_META[item.grenade] || NADE_META.smoke;
     const isSel = item.id === state.selectedLineupId;
-    const r = isSel ? 3.8 : 3.0;
+    const r = isSel ? 3.8 : 3.1;
     const sideRing = item.side === "T" ? "#f59e0b" : "#38bdf8";
     html += `
       <g class="radar-pin" data-id="${item.id}" style="cursor:pointer">
+        <circle cx="${item.to_x}" cy="${item.to_y}" r="5.5" fill="transparent"/>
         ${isSel ? `<circle cx="${item.to_x}" cy="${item.to_y}" r="5.5" fill="none" stroke="${nm.color}" stroke-width="0.6" opacity="0.7"/>` : ""}
         <circle cx="${item.to_x}" cy="${item.to_y}" r="${r}" fill="#0b1120" stroke="${nm.color}" stroke-width="0.85"/>
         <circle cx="${item.to_x + r * 0.65}" cy="${item.to_y - r * 0.65}" r="1.05" fill="${sideRing}" stroke="#080c14" stroke-width="0.3"/>
@@ -381,11 +398,22 @@ function renderRadar() {
 function renderList() {
   const container = document.getElementById("lineup-list");
   const mapObj = getActiveMap();
+  const filteredLineups = getFilteredLineups();
+  const filteredExecs = getFilteredExecs();
+
+  const filterPanel = document.getElementById("filter-panel");
+  if (filterPanel) filterPanel.classList.toggle("execs-mode", state.listTab === "execs");
+  document.getElementById("tab-pixels").textContent = `Pixels (${filteredLineups.length})`;
+  document.getElementById("tab-execs").textContent = `Execs (${filteredExecs.length})`;
+  const listTitleEl = document.getElementById("list-card-title");
+  if (listTitleEl) {
+    listTitleEl.textContent = state.listTab === "execs" ? "Playbook · Execs" : "Pixels do Mapa";
+  }
 
   if (state.listTab === "execs") {
-    const mapExecs = getFilteredExecs();
+    const mapExecs = filteredExecs;
     document.getElementById("list-subtitle").textContent = mapExecs.length
-      ? `${mapExecs.length} execuções prontas · toque para ver no mapa`
+      ? `${mapExecs.length} execuções prontas · toque num passo para abrir o vídeo`
       : "Nenhuma execução com esse filtro";
     if (!mapExecs.length) {
       container.innerHTML = `
@@ -401,20 +429,22 @@ function renderList() {
     }
     container.innerHTML = mapExecs.map(ex => {
       const isSel = ex.id === state.selectedExecId;
+      const sideLbl = ex.side === "T" ? "TR" : "CT";
       const steps = (ex.steps && ex.steps.length)
         ? ex.steps
         : (ex.lineup_ids || []).map((lid, idx) => ({ lineup_id: lid, role: `J${idx + 1}` }));
       return `
         <div class="exec-card ${isSel ? "selected" : ""}" data-exec-id="${ex.id}">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
-            <strong style="font-size:13.5px">${ex.title}</strong>
-            <div style="display:flex;gap:4px;flex-shrink:0">
+          <div class="exec-head">
+            <div class="exec-badges">
+              <span class="tag tag-${ex.side}">${sideLbl}</span>
               ${ex.category ? `<span class="tag tag-cat">${ex.category}</span>` : ""}
-              ${ex.timing ? `<span class="tag tag-throw">${ex.timing}</span>` : ""}
-              <span class="tag tag-${ex.side}">${ex.side}</span>
+              ${ex.timing ? `<span class="tag tag-throw">⏱ ${ex.timing}</span>` : ""}
+              <button type="button" class="exec-map-btn" data-show-radar="${ex.id}">🗺 ${isSel ? "No radar" : "Ver mapa"}</button>
             </div>
+            <div class="exec-title">${ex.title}</div>
           </div>
-          <div style="font-size:11.5px;color:var(--muted)">${ex.description}</div>
+          <div class="exec-desc">${ex.description}</div>
           ${ex.igl_call ? `<div class="exec-call"><strong>🎙 Call no mic:</strong> ${ex.igl_call}</div>` : ""}
           <div class="exec-steps">
             ${steps.map((st, idx) => {
@@ -422,32 +452,48 @@ function renderList() {
               if (!l) return "";
               const nm = NADE_META[l.grenade] || NADE_META.smoke;
               return `
-                <button class="exec-step-btn" onclick="event.stopPropagation(); openPlayer('${l.id}')">
-                  <span style="display:flex;align-items:center;gap:7px;min-width:0">
-                    <span class="step-num-dot">${idx + 1}</span>
-                    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nm.icon} <strong>${l.title}</strong></span>
+                <button type="button" class="exec-step-btn" onclick="event.stopPropagation(); openPlayer('${l.id}')">
+                  <span class="step-num-dot">${idx + 1}</span>
+                  <span class="exec-step-body">
+                    <span class="exec-step-title">${nm.icon} ${l.title}</span>
+                    <span class="exec-step-meta">
+                      <span class="role-pill">${st.role || `J${idx + 1}`}</span>
+                      <span class="tag tag-throw">${l.throw_type}</span>
+                    </span>
                   </span>
-                  <span class="role-pill">${st.role || `J${idx + 1}`}</span>
+                  <span class="exec-step-play" aria-hidden="true">▶</span>
                 </button>
               `;
             }).join("")}
           </div>
-          ${ex.post_tip ? `<div style="font-size:11px;color:var(--muted)">💡 <strong>Pós-exec:</strong> ${ex.post_tip}</div>` : ""}
+          ${ex.post_tip ? `<div class="exec-tip">💡 <strong>Pós-exec:</strong> ${ex.post_tip}</div>` : ""}
         </div>
       `;
     }).join("");
 
     container.querySelectorAll(".exec-card").forEach(card => {
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-show-radar]")) return;
         state.selectedExecId = card.dataset.execId;
         renderRadar();
         renderList();
       });
     });
+
+    container.querySelectorAll("[data-show-radar]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.selectedExecId = btn.dataset.showRadar;
+        renderRadar();
+        renderList();
+        const radarCard = document.getElementById("radar-card");
+        if (radarCard) radarCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     return;
   }
 
-  const items = getFilteredLineups();
+  const items = filteredLineups;
   document.getElementById("list-subtitle").textContent = items.length
     ? `${items.length} ${items.length === 1 ? "pixel pronto" : "pixels prontos"} para abrir em loop`
     : "Pronto para receber as granadas deste mapa";
@@ -471,13 +517,14 @@ function renderList() {
     const nm = NADE_META[item.grenade] || NADE_META.smoke;
     const sel = item.id === state.selectedLineupId ? "selected" : "";
     const hasVideo = item.video_url || item.youtube_id;
+    const sideLbl = item.side === "T" ? "TR" : "CT";
     return `
       <div class="lineup-card ${sel}" data-id="${item.id}">
         <div class="nade-badge nade-${item.grenade}">${nm.icon}</div>
         <div class="lineup-meta">
           <div class="lineup-title">${item.title}</div>
           <div class="lineup-sub">
-            <span class="tag tag-${item.side}">${item.side}</span>
+            <span class="tag tag-${item.side}">${sideLbl}</span>
             <span class="tag tag-throw">${item.throw_type}</span>
             ${hasVideo ? `<span class="tag tag-video">▶ Vídeo</span>` : ""}
             <span>${item.from_callout} → ${item.to_callout}</span>
@@ -532,6 +579,11 @@ async function toggleFavorite(id) {
   showToast(target.favorite ? "Salvo nos seus Favoritos ★" : "Removido dos Favoritos");
 }
 
+function syncBodyModalLock() {
+  const anyOpen = !!document.querySelector(".modal-backdrop.open");
+  document.body.classList.toggle("modal-open", anyOpen);
+}
+
 // ==================== LOOPING VIDEO PLAYER MODAL ====================
 function openPlayer(id) {
   const item = state.lineups.find(l => l.id === id);
@@ -541,13 +593,14 @@ function openPlayer(id) {
   state.playerZoom = false;
   renderPlayerModal(item);
   document.getElementById("player-modal").classList.add("open");
+  syncBodyModalLock();
 }
 
 function renderPlayerModal(item) {
   const nm = NADE_META[item.grenade] || NADE_META.smoke;
   document.getElementById("p-title").textContent = item.title;
   document.getElementById("p-badges").innerHTML = `
-    <span class="tag tag-${item.side}">${item.side}</span>
+    <span class="tag tag-${item.side}">${item.side === "T" ? "TR" : "CT"}</span>
     <span class="tag tag-throw">${nm.icon} ${nm.label}</span>
     <span class="tag tag-throw">${item.difficulty || "Fácil"}</span>
   `;
@@ -670,6 +723,7 @@ function openCreateModal() {
   state.pickTo = { x: 50, y: 38 };
   renderPickerMap();
   document.getElementById("create-modal").classList.add("open");
+  syncBodyModalLock();
 }
 
 function renderPickerMap() {
@@ -754,6 +808,7 @@ document.getElementById("tab-execs").addEventListener("click", () => {
 document.getElementById("btn-close-player").onclick = () => {
   document.getElementById("player-modal").classList.remove("open");
   document.getElementById("video-stage").innerHTML = "";
+  syncBodyModalLock();
 };
 document.getElementById("player-modal").addEventListener("click", (e) => {
   if (e.target.id === "player-modal") {
@@ -861,8 +916,20 @@ document.getElementById("p-file-upload").addEventListener("change", async (e) =>
 
 // Create modal & map picker
 document.getElementById("btn-new-pixel").onclick = openCreateModal;
-document.getElementById("btn-close-create").onclick = () => document.getElementById("create-modal").classList.remove("open");
-document.getElementById("btn-cancel-create").onclick = () => document.getElementById("create-modal").classList.remove("open");
+document.getElementById("btn-close-create").onclick = () => {
+  document.getElementById("create-modal").classList.remove("open");
+  syncBodyModalLock();
+};
+document.getElementById("btn-cancel-create").onclick = () => {
+  document.getElementById("create-modal").classList.remove("open");
+  syncBodyModalLock();
+};
+document.getElementById("create-modal").addEventListener("click", (e) => {
+  if (e.target.id === "create-modal") {
+    document.getElementById("create-modal").classList.remove("open");
+    syncBodyModalLock();
+  }
+});
 
 document.getElementById("picker-svg").addEventListener("click", (e) => {
   const rect = e.currentTarget.getBoundingClientRect();
@@ -917,6 +984,7 @@ document.getElementById("create-form").addEventListener("submit", async (e) => {
     lsSet(LS_CUSTOM, customs);
     state.lineups.unshift(created);
     document.getElementById("create-modal").classList.remove("open");
+    syncBodyModalLock();
     renderAll();
     openPlayer(created.id);
     showToast("Pixel salvo no seu celular! ★");
@@ -942,6 +1010,7 @@ document.getElementById("create-form").addEventListener("submit", async (e) => {
   }
 
   document.getElementById("create-modal").classList.remove("open");
+  syncBodyModalLock();
   await fetchData();
   openPlayer(created.id);
   showToast("Pixel criado!");
@@ -979,6 +1048,7 @@ document.getElementById("btn-qr").onclick = () => {
   const nativeBtn = document.getElementById("btn-native-share");
   nativeBtn.style.display = navigator.share ? "inline-flex" : "none";
   document.getElementById("qr-modal").classList.add("open");
+  syncBodyModalLock();
 };
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
@@ -987,9 +1057,15 @@ document.getElementById("btn-native-share").onclick = () => {
     url: state.mobileUrl,
   }).catch(() => {});
 };
-document.getElementById("btn-close-qr").onclick = () => document.getElementById("qr-modal").classList.remove("open");
+document.getElementById("btn-close-qr").onclick = () => {
+  document.getElementById("qr-modal").classList.remove("open");
+  syncBodyModalLock();
+};
 document.getElementById("qr-modal").addEventListener("click", (e) => {
-  if (e.target.id === "qr-modal") document.getElementById("qr-modal").classList.remove("open");
+  if (e.target.id === "qr-modal") {
+    document.getElementById("qr-modal").classList.remove("open");
+    syncBodyModalLock();
+  }
 });
 document.getElementById("btn-copy-url").onclick = () => {
   if (state.mobileUrl) {
