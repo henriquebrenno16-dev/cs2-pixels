@@ -44,6 +44,7 @@ const state = {
   side: "ALL",
   nade: "all",
   favOnly: false,
+  furiaOnly: false,
   search: "",
   listTab: "pixels", // pixels | execs
   selectedLineupId: null,
@@ -180,8 +181,9 @@ function getFilteredLineups() {
     if (state.side !== "ALL" && l.side !== state.side) return false;
     if (state.nade !== "all" && l.grenade !== state.nade) return false;
     if (state.favOnly && !l.favorite) return false;
+    if (state.furiaOnly && !l.furia_major) return false;
     if (q) {
-      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type}`.toLowerCase();
+      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type} ${l.pro_player || ""} ${l.major_match || ""} ${l.furia_major ? "furia major" : ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -191,7 +193,9 @@ function getFilteredLineups() {
 function renderMapStrip() {
   const strip = document.getElementById("map-strip");
   strip.innerHTML = state.maps.map(m => {
-    const count = state.lineups.filter(l => l.map_id === m.id).length;
+    const count = state.furiaOnly
+      ? state.lineups.filter(l => l.map_id === m.id && l.furia_major).length
+      : state.lineups.filter(l => l.map_id === m.id).length;
     const active = m.id === state.activeMapId ? "active" : "";
     return `
       <button class="map-pill ${active}" data-map="${m.id}">
@@ -260,8 +264,9 @@ function getFilteredExecs() {
   return state.execs.filter(e => {
     if (e.map_id !== state.activeMapId) return false;
     if (state.side !== "ALL" && e.side !== state.side) return false;
+    if (state.furiaOnly && !e.furia_major) return false;
     if (q) {
-      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""} ${e.one_spot || ""}`.toLowerCase();
+      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""} ${e.one_spot || ""} ${e.major_proof || ""} ${e.furia_major ? "furia major" : ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -376,12 +381,14 @@ function renderRadar() {
     const nm = NADE_META[item.grenade] || NADE_META.smoke;
     const isSel = item.id === state.selectedLineupId;
     const r = isSel ? 3.8 : 3.1;
-    const sideRing = item.side === "T" ? "#f59e0b" : "#38bdf8";
+    const sideRing = item.furia_major ? "#facc15" : (item.side === "T" ? "#f59e0b" : "#38bdf8");
+    const strokeClr = item.furia_major ? "#facc15" : nm.color;
     html += `
       <g class="radar-pin" data-id="${item.id}" style="cursor:pointer">
         <circle cx="${item.to_x}" cy="${item.to_y}" r="5.5" fill="transparent"/>
-        ${isSel ? `<circle cx="${item.to_x}" cy="${item.to_y}" r="5.5" fill="none" stroke="${nm.color}" stroke-width="0.6" opacity="0.7"/>` : ""}
-        <circle cx="${item.to_x}" cy="${item.to_y}" r="${r}" fill="#0b1120" stroke="${nm.color}" stroke-width="0.85"/>
+        ${item.furia_major ? `<circle cx="${item.to_x}" cy="${item.to_y}" r="${r + 1.35}" fill="none" stroke="#facc15" stroke-width="0.45" opacity="0.65"/>` : ""}
+        ${isSel ? `<circle cx="${item.to_x}" cy="${item.to_y}" r="5.5" fill="none" stroke="${strokeClr}" stroke-width="0.65" opacity="0.8"/>` : ""}
+        <circle cx="${item.to_x}" cy="${item.to_y}" r="${r}" fill="#0b1120" stroke="${strokeClr}" stroke-width="0.85"/>
         <circle cx="${item.to_x + r * 0.65}" cy="${item.to_y - r * 0.65}" r="1.05" fill="${sideRing}" stroke="#080c14" stroke-width="0.3"/>
         <text x="${item.to_x}" y="${item.to_y + 0.3}" text-anchor="middle" dominant-baseline="middle" font-size="2.7">${nm.icon}</text>
       </g>
@@ -439,10 +446,11 @@ function renderList() {
         ? ex.steps
         : (ex.lineup_ids || []).map((lid, idx) => ({ lineup_id: lid, role: `J${idx + 1}` }));
       return `
-        <div class="exec-card ${isSel ? "selected" : ""}" data-exec-id="${ex.id}">
+        <div class="exec-card ${isSel ? "selected" : ""} ${ex.furia_major ? "is-furia" : ""}" data-exec-id="${ex.id}">
           <div class="exec-head">
             <div class="exec-badges">
               <span class="tag tag-${ex.side}">${sideLbl}</span>
+              ${ex.furia_major ? `<span class="tag tag-furia">🏆 FURIA Major</span>` : ""}
               ${ex.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
               ${ex.category ? `<span class="tag tag-cat">${ex.category}</span>` : ""}
               ${ex.timing ? `<span class="tag tag-throw">⏱ ${ex.timing}</span>` : ""}
@@ -451,6 +459,7 @@ function renderList() {
             <div class="exec-title">${ex.title}</div>
           </div>
           <div class="exec-desc">${ex.description}</div>
+          ${ex.major_proof ? `<div class="exec-furia-proof">🏆 <strong>PGL Major Singapore 2026:</strong> ${ex.major_proof}</div>` : ""}
           ${ex.one_spot ? `<div class="exec-onespot"><strong>📍 Smokes de 1 canto só:</strong> ${ex.one_spot}</div>` : ""}
           ${ex.igl_call ? `<div class="exec-call"><strong>🎙 Call no mic:</strong> ${ex.igl_call}</div>` : ""}
           <div class="exec-steps">
@@ -464,6 +473,7 @@ function renderList() {
                   <span class="exec-step-body">
                     <span class="exec-step-title">${nm.icon} ${l.title}</span>
                     <span class="exec-step-meta">
+                      ${l.furia_major ? `<span class="tag tag-furia">🏆 ${l.pro_player || "FURIA"}</span>` : ""}
                       ${l.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
                       <span class="role-pill">${st.role || `J${idx + 1}`}</span>
                       <span class="tag tag-throw">${l.throw_type}</span>
@@ -527,15 +537,16 @@ function renderList() {
     const hasVideo = item.video_url || item.youtube_id;
     const sideLbl = item.side === "T" ? "TR" : "CT";
     return `
-      <div class="lineup-card ${sel}" data-id="${item.id}">
+      <div class="lineup-card ${sel} ${item.furia_major ? "is-furia" : ""}" data-id="${item.id}">
         <div class="nade-badge nade-${item.grenade}">${nm.icon}</div>
         <div class="lineup-meta">
           <div class="lineup-title">${item.title}</div>
           <div class="lineup-sub">
             <span class="tag tag-${item.side}">${sideLbl}</span>
+            ${item.furia_major ? `<span class="tag tag-furia">🏆 ${item.pro_player || "FURIA"}</span>` : ""}
             ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
             <span class="tag tag-throw">${item.throw_type}</span>
-            ${hasVideo ? `<span class="tag tag-video">▶ Vídeo</span>` : ""}
+            ${hasVideo ? `<span class="tag tag-video">▶ Vídeo</span>` : (item.furia_major ? `<span class="tag tag-setpos">🎯 Radar + setpos</span>` : "")}
             <span>${item.from_callout} → ${item.to_callout}</span>
           </div>
         </div>
@@ -574,6 +585,17 @@ async function toggleFavorite(id) {
     const favMap = lsGet(LS_FAVS, {});
     favMap[id] = target.favorite;
     lsSet(LS_FAVS, favMap);
+  } else if (item.furia_major) {
+    stage.classList.remove("is-short");
+    stage.classList.add("is-furia-stage");
+    stage.innerHTML = renderFuriaMajorStage(item, nm);
+    const copyBtn = document.getElementById("btn-furia-copy-setpos");
+    if (copyBtn && item.setpos) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(item.setpos).catch(() => {});
+        showToast("setpos do Major copiado! Cole no console do CS2");
+      };
+    }
   } else {
     const res = await fetch(`/api/lineups/${id}/favorite`, { method: "POST" });
     if (!res.ok) return;
@@ -605,11 +627,67 @@ function openPlayer(id) {
   syncBodyModalLock();
 }
 
+function renderFuriaMajorStage(item, nm) {
+  const mapObj = state.maps.find(m => m.id === item.map_id) || getActiveMap();
+  const minX = Math.min(item.from_x, item.to_x);
+  const maxX = Math.max(item.from_x, item.to_x);
+  const minY = Math.min(item.from_y, item.to_y);
+  const maxY = Math.max(item.from_y, item.to_y);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const spanX = Math.max(maxX - minX + 26, 46);
+  const spanY = Math.max(maxY - minY + 22, spanX * 0.625);
+  const vw = Math.min(100, Math.max(spanX, spanY * 1.6));
+  const vh = Math.min(100, vw * 0.625);
+  const vx = Math.max(0, Math.min(100 - vw, cx - vw / 2));
+  const vy = Math.max(0, Math.min(100 - vh, cy - vh / 2));
+  const mx = (item.from_x + item.to_x) / 2;
+  const my = (item.from_y + item.to_y) / 2 - 4.5;
+  const baseSvg = renderBaseMapSvg(mapObj, { forceLabels: false })
+    .replaceAll('id="tacGrid"', 'id="tacGridFuria"')
+    .replaceAll('url(#tacGrid)', 'url(#tacGridFuria)')
+    .replaceAll('id="nadeArrow"', 'id="nadeArrowFuria"')
+    .replaceAll('url(#nadeArrow)', 'url(#nadeArrowFuria)')
+    .replaceAll('id="labelShadow"', 'id="labelShadowFuria"')
+    .replaceAll('url(#labelShadow)', 'url(#labelShadowFuria)');
+
+  return `
+    <div class="furia-stage-inner">
+      <div class="furia-stage-head">
+        <span class="furia-stage-brand">🏆 FURIA · ${item.pro_player || "PGL Major 2026"}</span>
+        <span class="throw-pill-big">${item.throw_type}</span>
+      </div>
+      <div class="furia-radar-frame">
+        <svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid slice">
+          ${baseSvg}
+          <path d="M ${item.from_x} ${item.from_y} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${item.to_x} ${item.to_y}"
+                fill="none" stroke="#facc15" stroke-width="0.95" stroke-dasharray="2.1 1.3"
+                class="traj-flow" marker-end="url(#nadeArrowFuria)" />
+          <circle cx="${item.from_x}" cy="${item.from_y}" r="3.4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="0.6"/>
+          <circle cx="${item.from_x}" cy="${item.from_y}" r="1.7" fill="#080c14" stroke="#38bdf8" stroke-width="0.8"/>
+          <text x="${item.from_x}" y="${item.from_y + 4.8}" text-anchor="middle" font-size="2.3" font-weight="900" fill="#7dd3fc" filter="url(#labelShadowFuria)">VOCÊ</text>
+          <circle cx="${item.to_x}" cy="${item.to_y}" r="3.6" fill="#0b1120" stroke="#facc15" stroke-width="0.9"/>
+          <text x="${item.to_x}" y="${item.to_y + 0.3}" text-anchor="middle" dominant-baseline="middle" font-size="2.6">${nm.icon}</text>
+          <text x="${item.to_x}" y="${item.to_y - 4.7}" text-anchor="middle" font-size="2.2" font-weight="900" fill="#fde047" filter="url(#labelShadowFuria)">CAI AQUI</text>
+        </svg>
+      </div>
+      <div class="furia-proof-bar">
+        <div class="furia-proof-match">📍 ${item.major_event || "PGL Major Singapore 2026"} · ${item.major_match || "Demo oficial HLTV"}</div>
+        <div class="furia-proof-stat">${item.major_proof || "Extraída direto da demo oficial da FURIA no Major."}</div>
+      </div>
+      <div class="furia-stage-actions">
+        <button type="button" class="btn btn-primary" id="btn-furia-copy-setpos">📋 Copiar setpos exato da demo</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderPlayerModal(item) {
   const nm = NADE_META[item.grenade] || NADE_META.smoke;
   document.getElementById("p-title").textContent = item.title;
   document.getElementById("p-badges").innerHTML = `
     <span class="tag tag-${item.side}">${item.side === "T" ? "TR" : "CT"}</span>
+    ${item.furia_major ? `<span class="tag tag-furia">🏆 FURIA · ${item.pro_player || "Major"}</span>` : ""}
     ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
     <span class="tag tag-throw">${nm.icon} ${nm.label}</span>
     <span class="tag tag-throw">${item.difficulty || "Fácil"}</span>
@@ -629,6 +707,7 @@ function renderPlayerModal(item) {
   const stage = document.getElementById("video-stage");
   stage.classList.toggle("zoomed", state.playerZoom);
   stage.classList.toggle("is-short", !!(item.youtube_id && item.is_short));
+  stage.classList.remove("is-furia-stage");
 
   if (item.video_url) {
     stage.classList.remove("is-short");
@@ -638,7 +717,18 @@ function renderPlayerModal(item) {
         <div class="stage-overlay-top"><span class="throw-pill-big">${item.throw_type}</span></div>
         <img src="${item.video_url}" style="width:100%;height:100%;object-fit:cover" alt="${item.title}"/>
       `;
-    } else {
+    } else if (item.furia_major) {
+    stage.classList.remove("is-short");
+    stage.classList.add("is-furia-stage");
+    stage.innerHTML = renderFuriaMajorStage(item, nm);
+    const copyBtn = document.getElementById("btn-furia-copy-setpos");
+    if (copyBtn && item.setpos) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(item.setpos).catch(() => {});
+        showToast("setpos do Major copiado! Cole no console do CS2");
+      };
+    }
+  } else {
       stage.innerHTML = `
         <div class="stage-overlay-top"><span class="throw-pill-big">${item.throw_type}</span></div>
         <video id="loop-video" src="${item.video_url}" autoplay loop muted playsinline></video>
@@ -683,6 +773,17 @@ function renderPlayerModal(item) {
       <iframe src="https://www.youtube.com/embed/${item.youtube_id}?${params.toString()}"
               allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     `;
+  } else if (item.furia_major) {
+    stage.classList.remove("is-short");
+    stage.classList.add("is-furia-stage");
+    stage.innerHTML = renderFuriaMajorStage(item, nm);
+    const copyBtn = document.getElementById("btn-furia-copy-setpos");
+    if (copyBtn && item.setpos) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(item.setpos).catch(() => {});
+        showToast("setpos do Major copiado! Cole no console do CS2");
+      };
+    }
   } else {
     stage.classList.remove("is-short");
     stage.innerHTML = `
@@ -790,6 +891,12 @@ document.getElementById("btn-fav-only").addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("active", state.favOnly);
   renderRadar();
   renderList();
+});
+
+document.getElementById("btn-furia-only").addEventListener("click", (e) => {
+  state.furiaOnly = !state.furiaOnly;
+  e.currentTarget.classList.toggle("active", state.furiaOnly);
+  renderAll();
 });
 
 document.getElementById("search-input").addEventListener("input", (e) => {
@@ -948,6 +1055,17 @@ document.getElementById("picker-svg").addEventListener("click", (e) => {
   if (state.pickStep === 0) {
     state.pickFrom = { x, y };
     state.pickStep = 1;
+  } else if (item.furia_major) {
+    stage.classList.remove("is-short");
+    stage.classList.add("is-furia-stage");
+    stage.innerHTML = renderFuriaMajorStage(item, nm);
+    const copyBtn = document.getElementById("btn-furia-copy-setpos");
+    if (copyBtn && item.setpos) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(item.setpos).catch(() => {});
+        showToast("setpos do Major copiado! Cole no console do CS2");
+      };
+    }
   } else {
     state.pickTo = { x, y };
     state.pickStep = 0;
@@ -1050,6 +1168,17 @@ document.getElementById("btn-qr").onclick = () => {
   if (state.staticMode) {
     qrBox.style.display = "none";
     document.getElementById("qr-modal-title").textContent = "Compartilhar com o Time";
+  } else if (item.furia_major) {
+    stage.classList.remove("is-short");
+    stage.classList.add("is-furia-stage");
+    stage.innerHTML = renderFuriaMajorStage(item, nm);
+    const copyBtn = document.getElementById("btn-furia-copy-setpos");
+    if (copyBtn && item.setpos) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(item.setpos).catch(() => {});
+        showToast("setpos do Major copiado! Cole no console do CS2");
+      };
+    }
   } else {
     qrBox.style.display = "grid";
     document.getElementById("qr-img").src = `/api/qr.svg?t=${Date.now()}`;
@@ -1063,7 +1192,7 @@ document.getElementById("btn-qr").onclick = () => {
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
     title: "CS2 Pixels · Lineups Mobile",
-    text: "162 pixels (incluindo combos de 1 canto só) + 42 execuções nos 7 mapas do CS2 com vídeo curto em loop!",
+    text: "192 pixels (incluindo 30 bombas oficiais da FURIA no PGL Major 2026 + combos de 1 canto só) e 47 execuções nos 7 mapas do CS2!",
     url: state.mobileUrl,
   }).catch(() => {});
 };

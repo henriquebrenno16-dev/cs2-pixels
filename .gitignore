@@ -9,6 +9,10 @@ uploads/
 dist/
 cs2-pixels-deploy.zip
 
+# Personal local coaching & demo comparison files
+data/furia_major_*.json
+compare_furia.py
+
 # OS / IDE / Deploy tools
 .DS_Store
 Thumbs.db

@@ -272,17 +272,31 @@ button, input, select, textarea {
   flex-wrap: wrap;
 }
 
+.quick-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 719px) {
   .filter-row-top {
     width: 100%;
     justify-content: space-between;
   }
   .filter-row-top .seg-group {
-    flex: 1;
+    flex: 1 1 100%;
   }
   .filter-row-top .seg-btn {
     flex: 1;
     text-align: center;
+  }
+  .quick-chips {
+    width: 100%;
+  }
+  .quick-chips .nade-chip {
+    flex: 1;
+    justify-content: center;
   }
 }
 
@@ -360,6 +374,18 @@ button, input, select, textarea {
   color: var(--text);
   border-color: var(--primary);
   background: var(--surface-2);
+}
+
+.nade-chip.furia-chip {
+  border-color: rgba(250, 204, 21, 0.35);
+  color: #fde68a;
+}
+
+.nade-chip.furia-chip.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 179, 8, 0.16));
+  border-color: #facc15;
+  color: #fef08a;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.28) inset;
 }
 
 .search-box {
@@ -572,6 +598,9 @@ button, input, select, textarea {
 .lineup-card:hover { border-color: #3d5278; }
 .lineup-card:active { transform: scale(0.99); }
 .lineup-card.selected { border-color: var(--primary); background: #141c2e; }
+.lineup-card.is-furia {
+  border-left: 3px solid #facc15;
+}
 
 .nade-badge {
   width: 38px;
@@ -638,6 +667,16 @@ button, input, select, textarea {
   color: #6ee7b7;
   border: 1px solid rgba(16, 185, 129, 0.35);
 }
+.tag-furia {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 179, 8, 0.14));
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+.tag-setpos {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
 
 .exec-card {
   display: flex;
@@ -657,6 +696,19 @@ button, input, select, textarea {
   border-color: var(--primary);
   background: #131c2f;
   box-shadow: 0 0 0 1px var(--primary) inset;
+}
+.exec-card.is-furia {
+  border-left: 3px solid #facc15;
+}
+.exec-furia-proof {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(234, 179, 8, 0.05));
+  border-left: 3px solid #facc15;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fef08a;
+  overflow-wrap: anywhere;
 }
 
 .exec-head {
@@ -957,6 +1009,86 @@ button, input, select, textarea {
   max-height: min(440px, 50dvh);
   max-width: min(300px, 100%);
   margin: 0 auto;
+}
+
+.video-stage.is-furia-stage {
+  aspect-ratio: auto;
+  background: radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.16) 0%, #070b13 70%);
+  border-color: rgba(250, 204, 21, 0.42);
+}
+
+.furia-stage-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+.furia-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.furia-stage-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fde047;
+}
+
+.furia-radar-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  background: #060911;
+}
+
+.furia-radar-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.furia-proof-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.furia-proof-match {
+  font-weight: 800;
+  color: #fef08a;
+}
+
+.furia-proof-stat {
+  color: #cbd5e1;
+}
+
+.furia-stage-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.furia-stage-actions .btn {
+  flex: 1;
 }
 
 .video-stage video,
