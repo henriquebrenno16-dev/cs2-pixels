@@ -272,31 +272,17 @@ button, input, select, textarea {
   flex-wrap: wrap;
 }
 
-.quick-chips {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
 @media (max-width: 719px) {
   .filter-row-top {
     width: 100%;
     justify-content: space-between;
   }
   .filter-row-top .seg-group {
-    flex: 1 1 100%;
+    flex: 1;
   }
   .filter-row-top .seg-btn {
     flex: 1;
     text-align: center;
-  }
-  .quick-chips {
-    width: 100%;
-  }
-  .quick-chips .nade-chip {
-    flex: 1;
-    justify-content: center;
   }
 }
 
@@ -374,18 +360,6 @@ button, input, select, textarea {
   color: var(--text);
   border-color: var(--primary);
   background: var(--surface-2);
-}
-
-.nade-chip.furia-chip {
-  border-color: rgba(250, 204, 21, 0.35);
-  color: #fde68a;
-}
-
-.nade-chip.furia-chip.active {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 179, 8, 0.16));
-  border-color: #facc15;
-  color: #fef08a;
-  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.28) inset;
 }
 
 .search-box {
@@ -676,6 +650,11 @@ button, input, select, textarea {
   background: rgba(56, 189, 248, 0.16);
   color: #7dd3fc;
   border: 1px solid rgba(56, 189, 248, 0.32);
+}
+.tag-teamsafe {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
 }
 
 .exec-card {

@@ -44,7 +44,6 @@ const state = {
   side: "ALL",
   nade: "all",
   favOnly: false,
-  furiaOnly: false,
   search: "",
   listTab: "pixels", // pixels | execs
   selectedLineupId: null,
@@ -179,11 +178,14 @@ function getFilteredLineups() {
   return state.lineups.filter(l => {
     if (l.map_id !== state.activeMapId) return false;
     if (state.side !== "ALL" && l.side !== state.side) return false;
-    if (state.nade !== "all" && l.grenade !== state.nade) return false;
+    if (state.nade === "flash-safe") {
+      if (l.grenade !== "flash" || !l.team_safe) return false;
+    } else if (state.nade !== "all" && l.grenade !== state.nade) {
+      return false;
+    }
     if (state.favOnly && !l.favorite) return false;
-    if (state.furiaOnly && !l.furia_major) return false;
     if (q) {
-      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type} ${l.pro_player || ""} ${l.major_match || ""} ${l.furia_major ? "furia major" : ""}`.toLowerCase();
+      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type} ${l.team_safe ? "nao cega time suporte atras" : ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -193,9 +195,7 @@ function getFilteredLineups() {
 function renderMapStrip() {
   const strip = document.getElementById("map-strip");
   strip.innerHTML = state.maps.map(m => {
-    const count = state.furiaOnly
-      ? state.lineups.filter(l => l.map_id === m.id && l.furia_major).length
-      : state.lineups.filter(l => l.map_id === m.id).length;
+    const count = state.lineups.filter(l => l.map_id === m.id).length;
     const active = m.id === state.activeMapId ? "active" : "";
     return `
       <button class="map-pill ${active}" data-map="${m.id}">
@@ -264,9 +264,8 @@ function getFilteredExecs() {
   return state.execs.filter(e => {
     if (e.map_id !== state.activeMapId) return false;
     if (state.side !== "ALL" && e.side !== state.side) return false;
-    if (state.furiaOnly && !e.furia_major) return false;
     if (q) {
-      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""} ${e.one_spot || ""} ${e.major_proof || ""} ${e.furia_major ? "furia major" : ""}`.toLowerCase();
+      const hay = `${e.title} ${e.description || ""} ${e.category || ""} ${e.igl_call || ""} ${e.one_spot || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -544,6 +543,7 @@ function renderList() {
           <div class="lineup-sub">
             <span class="tag tag-${item.side}">${sideLbl}</span>
             ${item.furia_major ? `<span class="tag tag-furia">🏆 ${item.pro_player || "FURIA"}</span>` : ""}
+            ${item.team_safe ? `<span class="tag tag-teamsafe">🛡 Não cega time</span>` : ""}
             ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
             <span class="tag tag-throw">${item.throw_type}</span>
             ${hasVideo ? `<span class="tag tag-video">▶ Vídeo</span>` : (item.furia_major ? `<span class="tag tag-setpos">🎯 Radar + setpos</span>` : "")}
@@ -688,6 +688,7 @@ function renderPlayerModal(item) {
   document.getElementById("p-badges").innerHTML = `
     <span class="tag tag-${item.side}">${item.side === "T" ? "TR" : "CT"}</span>
     ${item.furia_major ? `<span class="tag tag-furia">🏆 FURIA · ${item.pro_player || "Major"}</span>` : ""}
+    ${item.team_safe ? `<span class="tag tag-teamsafe">🛡 Não cega o time</span>` : ""}
     ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
     <span class="tag tag-throw">${nm.icon} ${nm.label}</span>
     <span class="tag tag-throw">${item.difficulty || "Fácil"}</span>
@@ -891,12 +892,6 @@ document.getElementById("btn-fav-only").addEventListener("click", (e) => {
   e.currentTarget.classList.toggle("active", state.favOnly);
   renderRadar();
   renderList();
-});
-
-document.getElementById("btn-furia-only").addEventListener("click", (e) => {
-  state.furiaOnly = !state.furiaOnly;
-  e.currentTarget.classList.toggle("active", state.furiaOnly);
-  renderAll();
 });
 
 document.getElementById("search-input").addEventListener("input", (e) => {
@@ -1192,7 +1187,7 @@ document.getElementById("btn-qr").onclick = () => {
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
     title: "CS2 Pixels · Lineups Mobile",
-    text: "192 pixels (incluindo 30 bombas oficiais da FURIA no PGL Major 2026 + combos de 1 canto só) e 47 execuções nos 7 mapas do CS2!",
+    text: "176 pixels com vídeo em loop (incluindo 14 flashes de suporte que não cegam o time + combos de 1 canto só) e 42 execuções nos 7 mapas do CS2!",
     url: state.mobileUrl,
   }).catch(() => {});
 };
