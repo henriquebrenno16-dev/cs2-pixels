@@ -1,7 +1,7 @@
 {
   "name": "CS2 Pixels · Lineups Mobile",
   "short_name": "CS2 Pixels",
-  "description": "Guia mobile rápido de granadas do CS2 (176 pixels com vídeo curto em loop, incluindo 14 flashes de suporte que não cegam o time + 42 execuções nos 7 mapas da pool ativa).",
+  "description": "Guia mobile rápido de granadas do CS2 (194 pixels com vídeo em loop, incluindo 22 smokes de respawn instantâneas + 14 flashes que não cegam o time + 42 execuções nos 7 mapas da pool ativa).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -180,12 +180,14 @@ function getFilteredLineups() {
     if (state.side !== "ALL" && l.side !== state.side) return false;
     if (state.nade === "flash-safe") {
       if (l.grenade !== "flash" || !l.team_safe) return false;
+    } else if (state.nade === "smoke-spawn") {
+      if (l.grenade !== "smoke" || !l.instant_spawn) return false;
     } else if (state.nade !== "all" && l.grenade !== state.nade) {
       return false;
     }
     if (state.favOnly && !l.favorite) return false;
     if (q) {
-      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type} ${l.team_safe ? "nao cega time suporte atras" : ""}`.toLowerCase();
+      const hay = `${l.title} ${l.from_callout} ${l.to_callout} ${l.aim_guide} ${l.throw_type} ${l.team_safe ? "nao cega time suporte atras" : ""} ${l.instant_spawn ? "respawn spawn instant instantanea base" : ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -542,7 +544,7 @@ function renderList() {
           <div class="lineup-title">${item.title}</div>
           <div class="lineup-sub">
             <span class="tag tag-${item.side}">${sideLbl}</span>
-            ${item.furia_major ? `<span class="tag tag-furia">🏆 ${item.pro_player || "FURIA"}</span>` : ""}
+            ${item.instant_spawn ? `<span class="tag tag-spawn">⚡ Respawn</span>` : ""}
             ${item.team_safe ? `<span class="tag tag-teamsafe">🛡 Não cega time</span>` : ""}
             ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto</span>` : ""}
             <span class="tag tag-throw">${item.throw_type}</span>
@@ -687,7 +689,7 @@ function renderPlayerModal(item) {
   document.getElementById("p-title").textContent = item.title;
   document.getElementById("p-badges").innerHTML = `
     <span class="tag tag-${item.side}">${item.side === "T" ? "TR" : "CT"}</span>
-    ${item.furia_major ? `<span class="tag tag-furia">🏆 FURIA · ${item.pro_player || "Major"}</span>` : ""}
+    ${item.instant_spawn ? `<span class="tag tag-spawn">⚡ Smoke Respawn</span>` : ""}
     ${item.team_safe ? `<span class="tag tag-teamsafe">🛡 Não cega o time</span>` : ""}
     ${item.one_spot ? `<span class="tag tag-onespot">📍 1 Canto Só</span>` : ""}
     <span class="tag tag-throw">${nm.icon} ${nm.label}</span>
@@ -1187,7 +1189,7 @@ document.getElementById("btn-qr").onclick = () => {
 document.getElementById("btn-native-share").onclick = () => {
   navigator.share?.({
     title: "CS2 Pixels · Lineups Mobile",
-    text: "176 pixels com vídeo em loop (incluindo 14 flashes de suporte que não cegam o time + combos de 1 canto só) e 42 execuções nos 7 mapas do CS2!",
+    text: "194 pixels com vídeo em loop (incluindo 22 smokes de respawn instantâneas + 14 flashes que não cegam o time + combos de 1 canto só) e 42 execuções nos 7 mapas do CS2!",
     url: state.mobileUrl,
   }).catch(() => {});
 };

@@ -656,6 +656,11 @@ button, input, select, textarea {
   color: #7dd3fc;
   border: 1px solid rgba(56, 189, 248, 0.4);
 }
+.tag-spawn {
+  background: rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+}
 
 .exec-card {
   display: flex;
